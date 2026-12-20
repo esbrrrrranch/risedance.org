@@ -1,0 +1,29 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/">
+    <img alt="RISE" class="dark-logo" src="/assets/rise-logo-reverse.svg" />
+    <img alt="RISE" class="light-logo" src="/assets/rise-logo.svg" />
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a
+      aria-current="{% if page.url == '/schedule/' %}page{% else %}false{% endif %}"
+      href="/schedule/"
+    >
+      Schedule
+    </a>
+    <a
+      aria-current="{% if page.url == '/enrollment/' %}page{% else %}false{% endif %}"
+      href="/enrollment/"
+    >
+      Enrollment
+    </a>
+    <a
+      aria-current="{% if page.url == '/artists/' %}page{% else %}false{% endif %}"
+      href="/artists/"
+    >
+      Artists
+    </a>
+    <a class="button enroll" href="/enrollment/#apply">Enroll</a>
+  </nav>
+</header>
+<p class="tagline">A Pacific Northwest dance intensive</p>

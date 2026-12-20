@@ -1,0 +1,121 @@
+---
+description: "Enroll in RISE: tuition, work-study scholarships for WWU students, housing and meals, and how to apply."
+section: enrollment
+title: "Enrollment | RISE"
+---
+
+{% if preview %} {% include "preview/deadline.html" %} {% endif %}
+<header class="page-heading leaf slab">
+  <div class="wrap">
+    <p class="eyebrow">
+      RISE 2027{% if preview %}{% include "preview/dates.html" %}{% endif %}
+    </p>
+    <h1>Enrollment.</h1>
+    <p class="lede">Who can apply, what it costs, and how to enroll.</p>
+  </div>
+  <figure class="photo heading-photo">
+    <div class="print">
+      <img
+        alt="Black-and-white photo of dancers moving low to the floor together in a studio"
+        height="1300"
+        src="/assets/photos/group-floorwork.avif"
+        width="862"
+      />
+    </div>
+    <figcaption>Photo by Regina Mogilevskaya</figcaption>
+  </figure>
+</header>
+
+<div class="veil">
+  <section class="wrap who">
+    <div>
+      <h2>Who it’s for</h2>
+      <p>Professional and professionally oriented dancers, ages 18 and over.</p>
+    </div>
+    <div class="who-side">
+      <figure class="photo berry">
+        <div class="print">
+          <img
+            alt="A dancer folds into a low, twisting step in a white studio"
+            height="1300"
+            loading="lazy"
+            src="/assets/photos/solo-gesture.avif"
+            width="862"
+          />
+        </div>
+        <figcaption>Photo by Regina Mogilevskaya</figcaption>
+      </figure>
+      <p class="sticker count">
+        <span><b>40</b>dancers max</span>
+      </p>
+    </div>
+  </section>
+
+  {% if preview %} {% include "preview/steps.html" %} {% endif %}
+  <section class="wrap offer">
+    <div class="price-block">
+      <h2>Tuition</h2>
+      <p class="price">$1,500</p>
+
+      {% if preview %} {% include "preview/inclusions.html" %} {% else %}
+      <p>For the full two weeks.</p>
+      <p class="pending">Tuition details and deadline coming soon</p>
+      {% endif %}
+    </div>
+    {% if preview %} {% include "preview/tuition.html" %} {% else %}
+    <div class="side">
+      <div class="scholar">
+        <h3>Scholarships</h3>
+        <p>Three work-study positions are available for WWU students.</p>
+      </div>
+      <div class="housing">
+        <h3>Housing and meals</h3>
+        <p>
+          WWU suites have four individual bedrooms, a shared living room, and a
+          kitchen. Choose all three meals or one meal a day.
+        </p>
+        <p class="pending">Housing and meal costs coming soon</p>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+  <section class="apply-form-section" id="apply">
+    <div class="wrap">
+      {% if preview %} {% include "preview/application.html" %} {% else %}
+      <h2>How to apply</h2>
+      <p class="pending">Applications for 2027 are not yet open</p>
+      <p>Check back here for the application form and deadline.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="wrap faq">
+    <figure class="photo faq-photo leaf">
+      <div class="print">
+        <img
+          alt="A dancer crosses her arms in front of her face in a sunlit studio"
+          height="600"
+          loading="lazy"
+          src="/assets/photos/arms-crossed.avif"
+          width="800"
+        />
+      </div>
+      <figcaption>Photo by Regina Mogilevskaya</figcaption>
+    </figure>
+    <h2>Questions</h2>
+
+    {% if preview %} {% include "preview/faq.html" %} {% else %}
+    <details>
+      <summary>Do I need to be a professional dancer?</summary>
+      <p>
+        No. RISE is open to dancers aged 18 and over who are pursuing a
+        professional dance career.
+      </p>
+    </details>
+    <details>
+      <summary>How many dancers can attend?</summary>
+      <p>RISE accepts up to 40 dancers.</p>
+    </details>
+    {% endif %}
+  </section>
+</div>

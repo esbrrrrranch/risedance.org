@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>RISE | Five-color palette</title>
+    <style>
+      :root {
+        --orange: #ff6619;
+        --evergreen: #204b30;
+        --teal: #123f43;
+        --gold: #eab64b;
+        --mist: #c4e1e6;
+        --ink: #111111;
+        --paper: #fdfaf4;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        max-width: 1320px;
+        padding: clamp(20px, 5vw, 64px);
+      }
+      header,
+      .intro,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      header {
+        border-bottom: 1px solid;
+        padding-bottom: 20px;
+      }
+      header img {
+        width: 104px;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 4px;
+      }
+      .intro {
+        margin: 32px 0 22px;
+        flex-wrap: wrap;
+        align-items: baseline;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font-weight: 850;
+        letter-spacing: -0.055em;
+        line-height: 0.98;
+      }
+      h1 {
+        font-size: clamp(38px, 5vw, 72px);
+      }
+      .colors {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+      }
+      .orange {
+        --bg: var(--orange);
+        --action: var(--ink);
+        --label: var(--paper);
+      }
+      .evergreen {
+        --bg: var(--evergreen);
+        --fg: var(--paper);
+      }
+      .mist {
+        --bg: var(--mist);
+      }
+      .teal {
+        --bg: var(--teal);
+        --fg: var(--paper);
+      }
+      .gold {
+        --bg: var(--gold);
+      }
+      .sample {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      .sample b {
+        color: var(--bg);
+        font-size: 30px;
+        letter-spacing: -0.05em;
+      }
+      .black {
+        background: #000;
+        color: #fff;
+      }
+      .white {
+        background: #fff;
+        color: #000;
+      }
+      .swatch {
+        display: grid;
+      }
+      .note {
+        margin-top: 14px;
+        font-size: 14px;
+      }
+      button,
+      article {
+        background: var(--bg);
+        color: var(--fg, var(--ink));
+      }
+      button {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        align-items: start;
+        gap: 5px;
+        padding: clamp(14px, 1.8vw, 24px);
+        min-height: clamp(155px, 15vw, 210px);
+        border: 0;
+        font: inherit;
+        cursor: pointer;
+      }
+      button::before {
+        content: "";
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 16px;
+        height: 16px;
+        border: 1px solid;
+        border-radius: 50%;
+      }
+      button[aria-pressed="true"]::before {
+        background: currentColor;
+        box-shadow: inset 0 0 0 4px var(--bg);
+      }
+      button:hover strong {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      strong {
+        font-size: clamp(19px, 2vw, 28px);
+        letter-spacing: -0.04em;
+      }
+      code {
+        font-size: 15px;
+      }
+      article {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-top: 28px;
+        overflow: hidden;
+      }
+      .copy {
+        padding: clamp(28px, 4vw, 60px);
+        align-self: center;
+      }
+      .copy p {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      h2 {
+        font-size: clamp(48px, 7vw, 96px);
+        margin: 22px 0 32px;
+      }
+      .action {
+        display: inline-block;
+        background: var(--action, var(--orange));
+        color: var(--label, var(--ink));
+        padding: 12px 24px;
+        font-weight: 750;
+        font-size: 20px;
+      }
+      .photo {
+        background: var(--mist);
+        clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+        position: relative;
+      }
+      .photo img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(1);
+        mix-blend-mode: multiply;
+      }
+      footer {
+        font-size: 14px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      .poster {
+        display: grid;
+        grid-template-columns: 42% 58%;
+        margin-top: 48px;
+        overflow: hidden;
+        background: var(--mist);
+        color: var(--teal);
+      }
+      .studio {
+        display: grid;
+        place-items: center;
+        position: relative;
+        isolation: isolate;
+        background: var(--orange);
+        clip-path: polygon(0 0, 100% 0, 89% 100%, 0 100%);
+      }
+      .studio::before {
+        content: "";
+        position: absolute;
+        width: 83%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--gold);
+        top: 10%;
+        left: 5%;
+      }
+      .studio img {
+        object-position: center 18%;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(1) contrast(1.25);
+        mix-blend-mode: multiply;
+      }
+      .poster .copy {
+        padding-left: 5%;
+      }
+      .poster h2 {
+        font-size: clamp(44px, 6.6vw, 90px);
+        line-height: 1;
+      }
+      .poster .action {
+        background: var(--evergreen);
+        color: var(--paper);
+      }
+      @media (max-width: 850px) {
+        .swatch {
+          grid-template-columns: 1fr 1fr;
+        }
+        .swatch button {
+          grid-column: 1 / -1;
+        }
+        .colors,
+        article {
+          grid-template-columns: 1fr;
+        }
+        button {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          padding-right: 52px;
+          min-height: 54px;
+        }
+        button::before {
+          top: calc(50% - 9px);
+        }
+        .photo {
+          aspect-ratio: 3 / 2;
+          clip-path: polygon(0 9%, 100% 0, 100% 100%, 0 100%);
+        }
+        h2 {
+          font-size: 12vw;
+        }
+        header img {
+          width: 82px;
+        }
+        .poster {
+          grid-template-columns: 1fr;
+        }
+        .poster .copy {
+          padding: 28px;
+        }
+        .poster h2 {
+          font-size: 11vw;
+        }
+        .studio {
+          aspect-ratio: 5 / 4;
+          clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+        .studio::before {
+          width: 68%;
+          left: 16%;
+          top: 6%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img alt="RISE" src="../src/assets/rise-logo.svg" />
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Five colors.</h1>
+        <p>Choose a swatch to change the background below.</p>
+      </div>
+      <div aria-label="Preview background" class="colors" role="group">
+        <div class="swatch orange">
+          <button aria-pressed="false" class="orange">
+            <strong>RISE orange</strong><code>#FF6619</code>
+          </button>
+          <span class="sample black"><b>Aa</b><span></span></span>
+          <span class="sample white"><b>Aa</b><span></span></span>
+        </div>
+        <div class="swatch gold">
+          <button aria-pressed="false" class="gold">
+            <strong>Gold</strong><code>#EAB64B</code>
+          </button>
+          <span class="sample black"><b>Aa</b><span></span></span>
+          <span class="sample white"><b>Aa</b><span></span></span>
+        </div>
+        <div class="swatch evergreen">
+          <button aria-pressed="true" class="evergreen">
+            <strong>Evergreen</strong><code>#204B30</code>
+          </button>
+          <span class="sample black"><b>Aa</b><span></span></span>
+          <span class="sample white"><b>Aa</b><span></span></span>
+        </div>
+        <div class="swatch teal">
+          <button aria-pressed="false" class="teal">
+            <strong>Deep teal</strong><code>#123F43</code>
+          </button>
+          <span class="sample black"><b>Aa</b><span></span></span>
+          <span class="sample white"><b>Aa</b><span></span></span>
+        </div>
+        <div class="swatch mist">
+          <button aria-pressed="false" class="mist">
+            <strong>Mist</strong><code>#C4E1E6</code>
+          </button>
+          <span class="sample black"><b>Aa</b><span></span></span>
+          <span class="sample white"><b>Aa</b><span></span></span>
+        </div>
+      </div>
+      <p class="note">
+        Each swatch shows colored type on black and white. Aim for 4.5:1 for
+        body text or 3:1 for large type.
+      </p>
+      <article class="evergreen">
+        <div class="copy">
+          <p>Bellingham, WA &nbsp; / &nbsp; 2027</p>
+          <h2>Dance<br />intensive.</h2>
+          <span class="action">Enroll ↗</span>
+        </div>
+        <div class="photo">
+          <img
+            alt="Dancers in flowing costumes move across the stage."
+            src="../src/assets/photos/ensemble-capes.avif"
+          />
+        </div>
+      </article>
+      <footer>
+        <span aria-live="polite" id="contrast"></span>
+        <span>Image by Louis Kavouras</span>
+      </footer>
+      <section aria-label="Full palette example" class="poster">
+        <div class="studio">
+          <img
+            alt="A dancer folds into a low, twisting step in a studio."
+            src="../src/assets/photos/solo-gesture.avif"
+          />
+        </div>
+        <div class="copy">
+          <p>RISE &nbsp; / &nbsp; Summer 2027</p>
+          <h2>Morning class.<br />Afternoon rehearsal.</h2>
+          <span class="action">View schedule ↗</span>
+        </div>
+      </section>
+      <footer>Photo by Regina Mogilevskaya</footer>
+    </main>
+    <script>
+      const preview = document.querySelector("article");
+      const swatches = document.querySelectorAll("button");
+      const luminance = (color) => {
+        const [r, g, b] = color.match(/\d+/g).map((value) => {
+          const channel = Number(value) / 255;
+          return channel <= 0.04045
+            ? channel / 12.92
+            : ((channel + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const contrast = (foreground, background) => {
+        const a = luminance(foreground);
+        const b = luminance(background);
+        return ((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toFixed(1);
+      };
+      document.querySelectorAll(".sample").forEach((sample) => {
+        const color = getComputedStyle(sample.querySelector("b")).color;
+        const ratio = contrast(color, getComputedStyle(sample).backgroundColor);
+        sample.querySelector("span").textContent = `${ratio}:1`;
+      });
+      const select = (selected) => {
+        swatches.forEach((button) =>
+          button.setAttribute("aria-pressed", button === selected),
+        );
+        preview.className = selected.className;
+        const { backgroundColor, color } = getComputedStyle(preview);
+        document.querySelector("#contrast").textContent =
+          `Text contrast on ${selected.querySelector("strong").textContent} · ${contrast(color, backgroundColor)}:1`;
+      };
+      swatches.forEach((button) =>
+        button.addEventListener("click", () => select(button)),
+      );
+      select(document.querySelector('[aria-pressed="true"]'));
+    </script>
+  </body>
+</html>

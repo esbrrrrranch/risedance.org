@@ -1,0 +1,72 @@
+---
+description: "The choreographers and teachers of RISE 2027."
+section: artists
+title: "2027 artists | RISE"
+---
+
+<header class="page-heading violet slab">
+  <div class="wrap">
+    <p class="eyebrow">
+      RISE 2027{% if preview %}{% include "preview/dates.html" %}{% endif %}
+    </p>
+    <h1>Artists.</h1>
+    <p class="lede">Meet the choreographers and teachers of RISE 2027.</p>
+  </div>
+  <figure class="photo heading-photo">
+    <div class="print">
+      <img
+        alt="Two dancers stride across a dark stage in a pool of warm light"
+        height="1200"
+        src="/assets/photos/purple-jacket.avif"
+        width="1800"
+      />
+    </div>
+    <figcaption>Image by Louis Kavouras</figcaption>
+  </figure>
+</header>
+
+<div class="veil">
+  {% if preview %} {% include "preview/roster.html" %} {% else %}
+  <section class="wrap">
+    <h2>Choreographers</h2>
+    <p>Choreographers stay for both weeks and lead afternoon rehearsals.</p>
+    <p class="pending">Choreographers to be announced</p>
+  </section>
+  <section class="band teachers-band">
+    <div class="wrap">
+      <h2>Teachers</h2>
+      <p>Each teacher leads morning classes for one week.</p>
+      <p class="pending">Teachers to be announced</p>
+    </div>
+  </section>
+  {% endif %}
+  <section class="about partners">
+    <div class="wrap with-photo">
+      <figure class="photo violet">
+        <div class="print">
+          <img
+            alt="A dancer stands still among an ensemble bent to the floor, under deep blue light"
+            height="1200"
+            loading="lazy"
+            src="/assets/photos/soloist-over-group.avif"
+            width="1800"
+          />
+        </div>
+        <figcaption>Image by Louis Kavouras</figcaption>
+      </figure>
+      <div>
+        <h2>Partners</h2>
+        <p>
+          Inlet Arts produces RISE in partnership with Western Washington
+          University.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap cta-row">
+    <h2>Dance with them.</h2>
+    <a class="button xl enroll" href="/enrollment/#apply"
+      >Apply for RISE 2027</a
+    >
+  </section>
+</div>

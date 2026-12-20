@@ -1,0 +1,50 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <img
+      alt="RISE"
+      height="239"
+      src="/assets/rise-logo-reverse.svg"
+      width="689"
+    />
+    <p>
+      RISE is a program of <a href="https://inlet-arts.org">Inlet Arts</a>, in
+      partnership with
+      <a href="https://www.wwu.edu">Western Washington University</a>.
+    </p>
+    <ul>
+      <li><a href="/schedule/">Schedule</a></li>
+      <li><a href="/enrollment/">Enrollment</a></li>
+      <li><a href="/artists/">Artists</a></li>
+    </ul>
+
+    {% if preview %} {% include "preview/newsletter.html" %} {% else %}
+    <p class="pending">Newsletter signup and contact details coming soon</p>
+    {% endif %}
+    <ul class="social">
+      {% if preview %} {% include "preview/social.html" %} {% endif %}
+      <li>
+        <button class="theme-toggle" hidden type="button">
+          <svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="1.8"
+            viewBox="0 0 24 24"
+          >
+            <g class="sun-icon">
+              <circle cx="12" cy="12" r="4.5" />
+              <path
+                d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2 20 4"
+              />
+            </g>
+            <path
+              class="moon-icon"
+              d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"
+            />
+          </svg>
+        </button>
+      </li>
+    </ul>
+  </div>
+</footer>

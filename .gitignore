@@ -1,0 +1,40 @@
+# Ignore operating system files.
+.DS_Store
+Thumbs.db
+
+# Ignore local environment files while retaining examples.
+.env
+.env.*
+!.env.example
+
+# Ignore dependencies and generated output.
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+
+# Ignore local logs.
+*.log
+
+# Ignore source video and the experimental silhouette tooling and its
+# model weights and renders, which are too large for the repository.
+*.MOV
+*.mov
+*.mp4
+silhouette/
+
+# Keep design studies and full-resolution photos local.
+/design/
+/docs/sitemap.md
+/images/**/*.avif
+/.preview/
+/.claude/
+*.webm
+
+# Keep internal notes and optional preview materials local.
+/AGENTS.md
+/PROJECT.md
+/docs/palette.html
+/images/attribution.local.json
+/src/_includes/preview/

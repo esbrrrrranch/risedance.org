@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>{{ title }}</title>
+    <meta content="{{ description }}" name="description" />
+    {% if preview or section == "404" %}
+      <meta content="noindex" name="robots" />
+    {% endif %}
+    <script src="/theme.js"></script>
+    <link href="/styles.css" rel="stylesheet" />
+    {% if preview %}<script defer src="/demo.js"></script>{% endif %}
+    {% if section == "home" %}<script defer src="/slideshow.js"></script>{% endif %}
+  </head>
+  <body class="page-{{ section }}">
+    {% include "header.html" %}
+    <main id="main">{{ content | safe }}</main>
+    {% include "footer.html" %}
+  </body>
+</html>

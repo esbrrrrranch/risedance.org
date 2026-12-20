@@ -1,0 +1,22 @@
+{
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "oxfmt": "0.78.0"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "name": "risedance.org",
+  "packageManager": "pnpm@12.4.1",
+  "private": true,
+  "scripts": {
+    "build": "eleventy",
+    "design": "python3 -m http.server 8090 --bind 127.0.0.1 --directory design",
+    "dev": "RISE_PREVIEW=1 eleventy --serve",
+    "dev:public": "eleventy --serve --port=8081",
+    "format": "oxfmt --write \"**/*.{js,html,css}\"",
+    "format:check": "oxfmt --check \"**/*.{js,html,css}\"",
+    "test": "node --test"
+  },
+  "type": "module"
+}

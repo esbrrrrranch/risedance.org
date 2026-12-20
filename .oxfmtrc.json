@@ -1,0 +1,4 @@
+{
+  "ignorePatterns": [".preview/**", "design/**", "dist/**", "node_modules/**", "silhouette/**"],
+  "printWidth": 80
+}
