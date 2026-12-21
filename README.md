@@ -46,6 +46,6 @@ by `pnpm dev`. Use fictitious details in any demonstration forms.
 
 [The GitHub Pages workflow](.github/workflows/deploy.yml) checks formatting,
 runs tests, builds the public pages, verifies the 404 page, and uploads only
-`dist/` on the default branch. Enable GitHub Actions as the Pages source and
-configure the custom domain before launch. Root-relative URLs assume the site
-is served at the domain root.
+`dist/` on the default branch. The [public preview](https://esbrrrrranch.github.io/risedance.org/)
+uses the repository path. Remove the path prefix from the workflow
+when switching to a custom domain at launch.

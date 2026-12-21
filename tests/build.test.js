@@ -7,6 +7,7 @@ import {
   readFile,
   readdir,
   rm,
+  symlink,
   writeFile,
 } from "node:fs/promises";
 import os from "node:os";
@@ -47,6 +48,11 @@ test("build preserves routes, renders shared content, and cleans stale output", 
     path.join(root, "eleventy.config.js"),
     path.join(fixture, "eleventy.config.mjs"),
   );
+  await symlink(
+    path.join(root, "node_modules"),
+    path.join(fixture, "node_modules"),
+    "dir",
+  );
   const build = (sample = false) =>
     execute(process.execPath, [command, "--config=eleventy.config.mjs"], {
       cwd: fixture,
@@ -78,6 +84,22 @@ test("build preserves routes, renders shared content, and cleans stale output", 
   const missing = await readFile(path.join(output, "404.html"), "utf8");
   assert.doesNotMatch(missing, /aria-current="page"/);
   assert.match(missing, /noindex/);
+  await execute(
+    process.execPath,
+    [command, "--config=eleventy.config.mjs", "--pathprefix=/risedance.org/"],
+    {
+      cwd: fixture,
+      env: { ...process.env, RISE_PREVIEW: "0" },
+    },
+  );
+  for (const file of (await publicFiles()).filter((name) =>
+    name.endsWith(".html"),
+  )) {
+    const html = await readFile(path.join(output, file), "utf8");
+    assert.match(html, /href="\/risedance\.org\/enrollment\/#apply"/);
+    assert.doesNotMatch(html, /(?:href|src)="\/(?!risedance\.org\/)/);
+  }
+  await build();
   await build(true);
   const application = await readFile(
     path.join(preview, "enrollment/index.html"),

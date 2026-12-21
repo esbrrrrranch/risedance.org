@@ -33,11 +33,11 @@ jobs:
       - name: Test the build
         run: pnpm test
       - name: Build the site
-        run: pnpm build
+        run: pnpm build --pathprefix=/risedance.org/
       - name: Verify the custom 404 page
         run: test -s dist/404.html
       - name: Upload the site
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 

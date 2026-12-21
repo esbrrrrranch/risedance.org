@@ -2,7 +2,10 @@ import { existsSync } from "node:fs";
 import { readdir, rm } from "node:fs/promises";
 import path from "node:path";
 
+import { HtmlBasePlugin } from "@11ty/eleventy";
+
 export default (config) => {
+  config.addPlugin(HtmlBasePlugin);
   const development = process.env.RISE_PREVIEW === "1";
   const preview = development && existsSync("src/_includes/preview/demo.js");
   const output = development ? ".preview" : "dist";
