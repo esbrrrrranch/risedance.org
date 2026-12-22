@@ -399,13 +399,6 @@ figcaption,
     padding-bottom: calc(var(--rise) + 0.65rem);
   }
 }
-.page-artists .page-heading {
-  background: var(--gold);
-  color: var(--ink);
-}
-.page-artists .page-heading .eyebrow {
-  color: inherit;
-}
 .page-heading h1 {
   font-size: min(7.7vw, 120px);
 }
@@ -1544,6 +1537,27 @@ body {
 .split > :not(h2) {
   padding-top: 0.6rem;
 }
+.people {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--gap);
+}
+.split + .people {
+  margin-top: 2rem;
+}
+.people .print {
+  aspect-ratio: 4 / 5;
+  border-bottom: 0.5rem solid var(--orange);
+  background: none;
+}
+/* Portraits keep their own colors, softened a little to sit together. */
+.people .print img {
+  mix-blend-mode: normal;
+  filter: saturate(0.88);
+}
+.people h3 {
+  margin-top: 1rem;
+}
 .scene.page-heading {
   display: block;
   min-height: min(calc(100svh - var(--bar)), 46rem);
@@ -1579,6 +1593,17 @@ body {
   max-width: 100%;
   font-size: 0.84rem;
 }
+/* One photo fills the banner, darkened only behind the headline. */
+.full-photo {
+  background: var(--ink);
+  color: var(--paper);
+}
+.full-photo h1 {
+  color: var(--gold);
+}
+.full-photo > img {
+  object-position: 54% 85%;
+}
 .page-schedule .page-heading > img {
   object-position: 88% 50%;
 }
@@ -1602,10 +1627,24 @@ body {
     width: 52%;
     object-position: 50% 20%;
   }
+  .page-enrollment .scene.page-heading {
+    min-height: min(44vw, 46rem);
+  }
+  .page-enrollment .page-heading h1 {
+    /* Fits the headline into the space beside the photo. */
+    font-size: calc((43vw - var(--edge)) / 3.6);
+  }
   .page-enrollment .page-heading > img {
-    width: 66%;
-    object-position: 50% 100%;
-    mask-image: linear-gradient(to right, transparent, #000 16%);
+    width: 57%;
+    object-position: 100% 50%;
+    mask-image: linear-gradient(to right, transparent, #000 10%);
+  }
+  .full-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0 45% 0 0;
+    z-index: -1;
+    background: linear-gradient(to right, rgb(17 17 17 / 60%) 20%, transparent);
   }
 }
 @media (max-width: 1000px) {
