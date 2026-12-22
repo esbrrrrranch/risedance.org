@@ -1,258 +1,70 @@
 ---
-description: "RISE is a two-week dance intensive at Western Washington University in Bellingham. Choreographers make new work with dancers, with daily classes and a public performance."
+description: "RISE is a dance intensive in the Pacific Northwest, June 21 to July 3, 2027. Dancers from across the country train daily and create new work with choreographers."
 section: home
 title: "RISE dance intensive 2027 | Bellingham, WA"
 ---
 
-<header class="hero">
-  <div class="hero-copy">
-    <p class="eyebrow">
-      Two-week dance intensive · {% if preview %}{% include
-      "preview/home-date.html" %}{% else %}2027{% endif %}
-    </p>
-    <h1>Make new<br />work. Dance<br />every day.</h1>
-    <p class="details">
-      Western Washington University, Bellingham. {% if preview %}{% include
-      "preview/home-details.html" %}{% else %}<span class="pending"
-        >Dates coming soon</span
-      >{% endif %}
-    </p>
-    <div class="actions">
-      <a class="button enroll" href="/enrollment/#apply">Enroll now</a>
-      <a class="schedule-link" href="/schedule/">See the schedule</a>
-    </div>
+<section class="opening">
+  <img
+    alt="RISE"
+    class="wordmark"
+    height="357"
+    src="/assets/rise-logo-mono.svg"
+    width="662"
+  />
+  <img
+    alt="A dancer arches back, hands crossed over his chest."
+    class="dancer"
+    fetchpriority="high"
+    height="722"
+    src="/assets/cutouts/head-back.avif"
+    width="392"
+  />
+  <div class="billing">
+    <h1>A dance intensive <br />in the Pacific Northwest.</h1>
+    <p>June 21 – July 3, 2027</p>
   </div>
-  <figure aria-label="RISE in rehearsal and performance" class="gallery">
-    <div class="slides">
-      <div class="frame sunrise" data-credit="Photo by Regina Mogilevskaya">
-        <img
-          alt="A dancer arches back, hands crossed over his chest."
-          fetchpriority="high"
-          src="/assets/photos/head-back.avif"
-        />
-      </div>
-      <div
-        class="frame stage"
-        data-credit="Image by Louis Kavouras"
-        aria-hidden="true"
-      >
-        <img
-          alt="A soloist balances on one leg under stage lights."
-          src="/assets/photos/solo-extension.avif"
-        />
-      </div>
-      <div
-        class="frame studio"
-        data-credit="Photo by Regina Mogilevskaya"
-        aria-hidden="true"
-      >
-        <img
-          alt="A dancer reaches across her face in the studio."
-          src="/assets/photos/arms-crossed.avif"
-        />
-      </div>
-    </div>
-    <figcaption>
-      <span class="byline">Photo by Regina Mogilevskaya</span>
-      <button
-        aria-label="Pause slideshow"
-        class="playback"
-        hidden
-        type="button"
-      >
-        <svg aria-hidden="true" viewBox="0 0 16 16">
-          <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z" />
-          <path class="play" d="M3 1l11 7-11 7z" />
-        </svg>
-      </button>
-    </figcaption>
-  </figure>
-</header>
+</section>
 
-<div class="veil">
-  <section class="wrap intro">
-    <h2 class="label">What is RISE?</h2>
-    <p>
-      For two weeks, choreographers create new work with dancers. Each day
-      starts with class, followed by afternoon rehearsals. The intensive ends
-      with a public performance.
-    </p>
-  </section>
+<section class="scene train">
+  <img
+    alt="Five dancers move low to the floor together in a studio."
+    height="1300"
+    loading="lazy"
+    src="/assets/photos/group-floorwork.avif"
+    width="862"
+  />
+  <div>
+    <h2>Train <br />all day.</h2>
+    <p>With dancers from all over the country.</p>
+  </div>
+</section>
 
-  <section class="wrap collage" aria-label="Photos from RISE">
-    <figure class="photo big coral">
-      <div class="print">
-        <img
-          alt="An ensemble in flowing, layered costumes moves across a magenta-lit stage"
-          height="1200"
-          loading="lazy"
-          src="/assets/photos/ensemble-capes.avif"
-          width="1800"
-        />
-      </div>
-      <figcaption>Image by Louis Kavouras</figcaption>
-    </figure>
-    <figure class="photo small violet">
-      <div class="print">
-        <img
-          alt="Three dancers wrapped in an embrace in rehearsal"
-          height="1300"
-          loading="lazy"
-          src="/assets/photos/trio-embrace.avif"
-          width="974"
-        />
-      </div>
-      <figcaption>Photo by Hayley Meier</figcaption>
-    </figure>
-  </section>
+<section class="scene create">
+  <img
+    alt="A dancer stands tall among an ensemble bent to the floor."
+    height="1200"
+    loading="lazy"
+    src="/assets/photos/soloist-over-group.avif"
+    width="1800"
+  />
+  <div>
+    <h2>Create <br />new work.</h2>
+    <p>In collaboration with esteemed choreographers.</p>
+  </div>
+</section>
 
-  <section class="wrap how" aria-labelledby="how-heading">
-    <h2 id="how-heading">How it works</h2>
-    <ol class="tiles">
-      <li class="tile">
-        <span aria-hidden="true" class="num">1</span>
-        <figure class="photo tile-photo">
-          <div class="print">
-            <img
-              alt="A dancer folds into a low, twisting step in a white studio"
-              height="1300"
-              loading="lazy"
-              src="/assets/photos/solo-gesture.avif"
-              width="862"
-            />
-          </div>
-          <figcaption>Photo by Regina Mogilevskaya</figcaption>
-        </figure>
-        <p class="eyebrow">Mornings</p>
-        <strong>Classes</strong>
-        <p>Technique class with a different teacher each week.</p>
-      </li>
-      <li class="tile">
-        <span aria-hidden="true" class="num">2</span>
-        <figure class="photo tile-photo">
-          <div class="print">
-            <img
-              alt="Black-and-white photo of dancers moving low to the floor together in a studio"
-              height="1300"
-              loading="lazy"
-              src="/assets/photos/group-floorwork.avif"
-              width="862"
-            />
-          </div>
-          <figcaption>Photo by Regina Mogilevskaya</figcaption>
-        </figure>
-        <p class="eyebrow">Afternoons</p>
-        <strong>Rehearsals</strong>
-        <p>Build new work with the choreographers.</p>
-      </li>
-      <li class="tile">
-        <span aria-hidden="true" class="num">3</span>
-        <figure class="photo tile-photo">
-          <div class="print">
-            <img
-              alt="A dancer rehearses in a bright studio while others watch behind him"
-              height="1300"
-              loading="lazy"
-              src="/assets/photos/hand-on-head.avif"
-              width="816"
-            />
-          </div>
-          <figcaption>Photo by Regina Mogilevskaya</figcaption>
-        </figure>
-        <p class="eyebrow">Evenings</p>
-        <strong>Events</strong>
-        <p>The Career Pathways in Dance panel and a community jam.</p>
-      </li>
-      <li class="tile">
-        <span aria-hidden="true" class="num">4</span>
-        <figure class="photo tile-photo">
-          <div class="print">
-            <img
-              alt="A dancer stands still among an ensemble bent to the floor, under deep blue light"
-              height="1200"
-              loading="lazy"
-              src="/assets/photos/soloist-over-group.avif"
-              width="1800"
-            />
-          </div>
-          <figcaption>Image by Louis Kavouras</figcaption>
-        </figure>
-        <p class="eyebrow">
-          {% if preview %}{% include "preview/finale-date.html" %}{% else
-          %}Finale{% endif %}
-        </p>
-        <strong>Performance</strong>
-        <p>Perform the new work for a public audience.</p>
-      </li>
-    </ol>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <h2>2027 artists</h2>
-      <div>
-        {% if preview %} {% include "preview/featured-artists.html" %} {% else
-        %}
-        <p>
-          Meet the choreographers and teachers who will lead class and
-          rehearsal.
-        </p>
-        <p class="pending">Artist announcements coming soon</p>
-        {% endif %}
-        <a class="button sun lg" href="/artists/">Meet the artists</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="community">
-    <div class="wrap">
-      <h2>For WWU and the community</h2>
-      <ul class="mosaic">
-        <li class="big has-photo">
-          <img
-            alt=""
-            height="1200"
-            loading="lazy"
-            src="/assets/photos/ensemble-crouch.avif"
-            width="1800"
-          />
-          <h3>Free performance tickets</h3>
-          <p>For WWU students, staff, and faculty.</p>
-          <p class="credit">Image by Louis Kavouras</p>
-        </li>
-        <li class="small-a">
-          <h3>Open rehearsals</h3>
-          <p>WWU students can watch new work take shape in the studio.</p>
-        </li>
-        <li class="small-b">
-          <h3>Career Pathways in Dance</h3>
-          <p>Join an evening panel about building a career in dance.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="about">
-    <div class="wrap with-photo">
-      <figure class="photo sky">
-        <div class="print">
-          <img
-            alt="Two dancers stride across a dark stage in a pool of warm light"
-            height="1200"
-            loading="lazy"
-            src="/assets/photos/purple-jacket.avif"
-            width="1800"
-          />
-        </div>
-        <figcaption>Image by Louis Kavouras</figcaption>
-      </figure>
-      <div>
-        <h2>About Inlet Arts and our partners</h2>
-        <p>
-          The nonprofit <a href="https://inlet-arts.org">Inlet Arts</a> produces
-          RISE in partnership with Western Washington University.
-        </p>
-      </div>
-    </div>
-  </section>
-</div>
+<section class="scene share">
+  <img
+    alt="A soloist balances on one leg, the other extended high behind her."
+    height="804"
+    loading="lazy"
+    src="/assets/cutouts/solo-extension.avif"
+    width="894"
+  />
+  <div>
+    <h2>Two premieres. <br />One stage.</h2>
+    <p>Be the first to dance them, live in front of an audience.</p>
+    <a class="button" href="/enrollment/#apply">Enroll</a>
+  </div>
+</section>

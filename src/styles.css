@@ -1,24 +1,16 @@
-@font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("assets/fonts/bricolage-grotesque.woff2") format("woff2");
-  font-display: swap;
-  font-weight: 200 800;
-}
-
 :root {
-  --display-font: "Bricolage Grotesque", system-ui, sans-serif;
-  --evergreen: #204b30;
+  /* The logo is drawn from Arial Bold, so the whole site uses its family. */
+  --display-font: Arial, Arimo, "Liberation Sans", Helvetica, sans-serif;
   --gold: #eab64b;
   --ink: #111111;
-  --mist: #c4e1e6;
   --orange: #ff6619;
   --paper: #fdfaf4;
   --teal: #123f43;
-  --line: rgb(196 225 230 / 30%);
+  --line: rgb(234 182 75 / 30%);
   --surface: #1e2222;
   --accent: var(--gold);
   --canvas: var(--ink);
-  --detail: var(--mist);
+  --detail: var(--gold);
   --evening: var(--surface);
   --field: var(--surface);
   --footer: #000;
@@ -34,23 +26,21 @@
   /* The logo rises 85 units across 800 units. */
   --rise: min(10.625vw, 170px);
   /* Scale body type from 16px at 400px to 24px at about 1733px. */
-  font:
-    400 clamp(1rem, 0.85rem + 0.6vw, 1.5rem)/1.48 system-ui,
-    sans-serif;
+  font: 400 clamp(1rem, 0.85rem + 0.6vw, 1.5rem)/1.48 var(--display-font);
   background: var(--canvas);
   color: var(--text);
 }
 [data-theme="light"] {
-  --accent: var(--evergreen);
+  --accent: var(--teal);
   --canvas: var(--paper);
   --detail: var(--teal);
-  --evening: var(--mist);
+  --evening: var(--gold);
   --field: white;
   --footer: var(--ink);
   --heading: var(--teal);
   --hero-text: var(--paper);
   --line: rgb(18 63 67 / 25%);
-  --panel: var(--mist);
+  --panel: var(--gold);
   --teacher: var(--teal);
   --text: var(--ink);
   color-scheme: light;
@@ -198,8 +188,8 @@ legend {
   padding-block: 0.85rem;
 }
 .tagline {
-  background: var(--evergreen);
-  color: white;
+  background: var(--orange);
+  color: var(--ink);
   font-size: 0.6875rem;
   font-weight: 750;
   letter-spacing: 0.09em;
@@ -208,7 +198,7 @@ legend {
   text-transform: uppercase;
 }
 .brand {
-  width: clamp(176px, 17.08vw, 254px);
+  width: clamp(112px, 10vw, 148px);
   transform-origin: top left;
 }
 .site-nav,
@@ -247,6 +237,7 @@ legend {
 }
 a.button::after {
   content: " ↗";
+  font-family: system-ui, sans-serif;
   margin-left: 0.45em;
 }
 .button:hover {
@@ -276,7 +267,7 @@ a.button::after {
 }
 .hero .eyebrow,
 .page-heading .eyebrow {
-  color: var(--mist);
+  color: var(--gold);
   margin-bottom: 2rem;
 }
 .details,
@@ -316,7 +307,7 @@ a.button::after {
 }
 .frame,
 .print {
-  background: var(--mist);
+  background: var(--gold);
   isolation: isolate;
   overflow: hidden;
 }
@@ -448,13 +439,13 @@ figcaption,
   padding-block: min(7vw, 120px);
 }
 .page-artists .heading-photo .print,
-.coral .print,
-.tile:nth-child(3) .print {
+.coral .print {
   background: var(--gold);
 }
 .page-enrollment .heading-photo .print,
 .who-side .print,
-.tile:first-child .print {
+.tile:first-child .print,
+.tile:nth-child(3) .print {
   background: var(--orange);
 }
 .page-enrollment .heading-photo img {
@@ -542,7 +533,7 @@ figcaption,
   background: var(--panel);
 }
 .tile:last-child .print {
-  background: var(--mist);
+  background: var(--gold);
 }
 .tile .eyebrow {
   margin: 1.5rem 0 0.55rem;
@@ -567,7 +558,7 @@ figcaption,
   color: var(--heading);
 }
 .page-home .band {
-  background: var(--evergreen);
+  background: var(--teal);
   color: var(--paper);
 }
 .veil
@@ -835,7 +826,7 @@ time {
 .portrait {
   display: grid;
   place-items: center;
-  background: var(--mist);
+  background: var(--gold);
   color: var(--teal);
   aspect-ratio: 1;
   font-weight: 750;
@@ -868,7 +859,7 @@ time {
 /* Application steps use the same layout for entry and review. */
 .deadline-strip {
   display: block;
-  background: var(--mist);
+  background: var(--gold);
   color: var(--teal);
   font-size: 0.9rem;
   padding-block: 0.7rem;
@@ -1136,8 +1127,7 @@ details p,
   }
   .brand {
     grid-area: 1 / 1 / 2 / 3;
-    width: clamp(116px, 34vw, 144px);
-    transform: scale(1.06);
+    width: clamp(84px, 24vw, 104px);
   }
   .site-nav {
     display: contents;
@@ -1328,4 +1318,234 @@ details p,
 }
 .social li:only-child {
   margin-left: auto;
+}
+
+/* The homepage opens with the logo and a dancer, then one scene per idea. */
+.page-home {
+  --bar: 4.25rem;
+  --screen: max(100svh, 34rem);
+  position: relative;
+}
+.page-home .tagline,
+.page-home .brand {
+  display: none;
+}
+/* The menu closes the first screen instead of sitting above the logo. */
+.page-home .site-header {
+  position: absolute;
+  inset: calc(var(--screen) - var(--bar)) 0 auto;
+  z-index: 2;
+  display: block;
+  height: calc(var(--bar) + 1px);
+  margin: -1px 0 0;
+  padding: 0 var(--edge);
+  background: var(--ink);
+  color: var(--paper);
+}
+.page-home .site-nav {
+  display: flex;
+  justify-content: start;
+  height: 100%;
+}
+.page-home .site-nav .button {
+  margin-left: auto;
+  padding-block: 0.6em;
+  white-space: nowrap;
+}
+/* Headlines share the logo's proportions: Arial Bold at 145% height. Each has
+   two lines, so the margin can make room for the stretch. */
+.opening h1,
+.scene h2 {
+  max-width: none;
+  margin-bottom: calc(2em * 0.45 + 0.4em);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: nowrap;
+  word-spacing: 0;
+  transform: scaleY(1.45);
+  transform-origin: top left;
+}
+.opening {
+  --logo: min(50vw, 80svh, 760px);
+  display: grid;
+  grid-template-columns: var(--logo) 1fr;
+  grid-template-rows: 1fr auto;
+  column-gap: 1.5vw;
+  height: calc(var(--screen) - var(--bar));
+  margin-bottom: var(--bar);
+  padding-inline: var(--edge);
+  overflow: hidden;
+  background: var(--gold);
+  color: var(--ink);
+}
+.wordmark {
+  align-self: end;
+}
+.dancer {
+  grid-area: 1 / 2 / 3 / 3;
+  place-self: end start;
+  width: auto;
+  height: calc((var(--screen) - var(--bar)) * 0.96);
+}
+.billing {
+  padding-block: 3.5svh 4svh;
+}
+.opening h1 {
+  font-size: calc(var(--logo) / 11.3);
+}
+.billing p {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.scene {
+  position: relative;
+  isolation: isolate;
+  min-height: min(100svh, 1000px);
+  padding: clamp(2.5rem, 8svh, 5.5rem) var(--edge);
+  overflow: hidden;
+}
+.scene > img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: 100%;
+  object-fit: cover;
+}
+.scene h2 {
+  font-size: clamp(2.75rem, 1.5rem + 4.4vw, 6rem);
+}
+.scene p {
+  max-width: 24ch;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+.scene .button {
+  margin-top: 1.5rem;
+}
+/* White studio walls take on the color behind them; dark stages do too. */
+.train {
+  background: var(--orange);
+  color: var(--ink);
+}
+.train > img {
+  mix-blend-mode: multiply;
+  filter: grayscale(1) brightness(1.3);
+}
+.create {
+  background: var(--teal);
+  color: var(--paper);
+}
+.create > img {
+  mix-blend-mode: screen;
+  filter: grayscale(1) contrast(1.5) brightness(1.5);
+  object-position: 44% 100%;
+}
+.share {
+  background: var(--gold);
+  color: var(--ink);
+}
+.share > img {
+  inset: auto var(--edge) 4% auto;
+  width: 50%;
+  height: 70%;
+  object-fit: contain;
+  object-position: right bottom;
+}
+.share .button {
+  background: var(--ink);
+  color: var(--paper);
+}
+.share .button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+@media (min-width: 721px) {
+  /* Photos sit to the right and fade into the color beside the text. */
+  .train > img,
+  .create > img {
+    left: auto;
+    mask-image: linear-gradient(to right, transparent, #000 22%);
+  }
+  .train > img {
+    width: 64%;
+    object-position: 50% 64%;
+  }
+  .create > img {
+    width: 80%;
+  }
+  .create p {
+    max-width: 16ch;
+  }
+}
+/* In tall windows the dancer stands to the right, beneath the logo, and the
+   headline runs beside him in four short lines. */
+@media (max-width: 720px), (max-aspect-ratio: 1 / 1) {
+  .page-home .site-nav {
+    gap: clamp(0.9rem, 4vw, 2.4rem);
+  }
+  .opening {
+    --logo: min(100vw - 2 * var(--edge), 68svh);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-top: 1.25rem;
+  }
+  .wordmark {
+    width: var(--logo);
+  }
+  .dancer {
+    grid-area: 2 / 1;
+    place-self: end;
+    height: 100%;
+    max-height: 135vw;
+    padding-top: 0.35rem;
+  }
+  .billing {
+    grid-area: 2 / 1;
+    align-self: end;
+    z-index: 1;
+    padding-block: 0 1.5rem;
+  }
+  .opening h1 {
+    max-width: 6.4em;
+    font-size: min(8.4vw, 6svh);
+    text-wrap: wrap;
+    margin-bottom: calc(4em * 0.45 + 0.35em);
+  }
+}
+@media (max-width: 480px) {
+  .dancer {
+    max-height: 128vw;
+    margin-right: -21vw;
+  }
+  .opening h1 {
+    font-size: min(7.7vw, 6svh);
+  }
+  .billing p {
+    font-size: 0.95rem;
+  }
+}
+@media (max-width: 720px) {
+  .scene {
+    min-height: 88svh;
+  }
+  .train {
+    min-height: max(88svh, 151vw);
+  }
+  .train > img {
+    inset: auto 0 0;
+    height: auto;
+    mask-image: linear-gradient(transparent, #000 18%);
+  }
+  .create > img {
+    inset: auto 0 0;
+    height: 66%;
+    mask-image: linear-gradient(transparent, #000 18%);
+  }
+  .share > img {
+    inset: auto var(--edge) 4%;
+    width: calc(100% - 2 * var(--edge));
+    height: 42%;
+    object-position: center bottom;
+  }
 }

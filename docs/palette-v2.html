@@ -3,14 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <title>RISE | Five-color palette</title>
+    <title>RISE | Three-color palette</title>
     <style>
       :root {
         --orange: #ff6619;
-        --evergreen: #204b30;
         --teal: #123f43;
         --gold: #eab64b;
-        --mist: #c4e1e6;
         --ink: #111111;
         --paper: #fdfaf4;
         background: var(--paper);
@@ -72,13 +70,6 @@
         --bg: var(--orange);
         --action: var(--ink);
         --label: var(--paper);
-      }
-      .evergreen {
-        --bg: var(--evergreen);
-        --fg: var(--paper);
-      }
-      .mist {
-        --bg: var(--mist);
       }
       .teal {
         --bg: var(--teal);
@@ -191,7 +182,7 @@
         font-size: 20px;
       }
       .photo {
-        background: var(--mist);
+        background: var(--gold);
         clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
         position: relative;
       }
@@ -213,7 +204,7 @@
         grid-template-columns: 42% 58%;
         margin-top: 48px;
         overflow: hidden;
-        background: var(--mist);
+        background: var(--gold);
         color: var(--teal);
       }
       .studio {
@@ -251,7 +242,7 @@
         line-height: 1;
       }
       .poster .action {
-        background: var(--evergreen);
+        background: var(--teal);
         color: var(--paper);
       }
       @media (max-width: 850px) {
@@ -312,7 +303,7 @@
     </header>
     <main>
       <div class="intro">
-        <h1>Five colors.</h1>
+        <h1>Three colors.</h1>
         <p>Choose a swatch to change the background below.</p>
       </div>
       <div aria-label="Preview background" class="colors" role="group">
@@ -330,23 +321,9 @@
           <span class="sample black"><b>Aa</b><span></span></span>
           <span class="sample white"><b>Aa</b><span></span></span>
         </div>
-        <div class="swatch evergreen">
-          <button aria-pressed="true" class="evergreen">
-            <strong>Evergreen</strong><code>#204B30</code>
-          </button>
-          <span class="sample black"><b>Aa</b><span></span></span>
-          <span class="sample white"><b>Aa</b><span></span></span>
-        </div>
         <div class="swatch teal">
-          <button aria-pressed="false" class="teal">
+          <button aria-pressed="true" class="teal">
             <strong>Deep teal</strong><code>#123F43</code>
-          </button>
-          <span class="sample black"><b>Aa</b><span></span></span>
-          <span class="sample white"><b>Aa</b><span></span></span>
-        </div>
-        <div class="swatch mist">
-          <button aria-pressed="false" class="mist">
-            <strong>Mist</strong><code>#C4E1E6</code>
           </button>
           <span class="sample black"><b>Aa</b><span></span></span>
           <span class="sample white"><b>Aa</b><span></span></span>
@@ -356,7 +333,7 @@
         Each swatch shows colored type on black and white. Aim for 4.5:1 for
         body text or 3:1 for large type.
       </p>
-      <article class="evergreen">
+      <article class="teal">
         <div class="copy">
           <p>Bellingham, WA &nbsp; / &nbsp; 2027</p>
           <h2>Dance<br />intensive.</h2>
