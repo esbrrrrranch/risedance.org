@@ -37,7 +37,7 @@
   --evening: var(--gold);
   --field: white;
   --footer: var(--ink);
-  --heading: var(--teal);
+  --heading: var(--ink);
   --hero-text: var(--paper);
   --line: rgb(18 63 67 / 25%);
   --panel: var(--gold);
@@ -45,8 +45,8 @@
   --text: var(--ink);
   color-scheme: light;
 }
-:root:not([data-theme="light"]) :is(.light-logo, .moon-icon),
-[data-theme="light"] :is(.dark-logo, .sun-icon) {
+:root:not([data-theme="light"]) .moon-icon,
+[data-theme="light"] .sun-icon {
   display: none;
 }
 .theme-toggle {
@@ -186,16 +186,6 @@ legend {
 }
 .site-header {
   padding-block: 0.85rem;
-}
-.tagline {
-  background: var(--orange);
-  color: var(--ink);
-  font-size: 0.6875rem;
-  font-weight: 750;
-  letter-spacing: 0.09em;
-  padding: 0.7em 0.5em;
-  text-align: center;
-  text-transform: uppercase;
 }
 .brand {
   width: clamp(112px, 10vw, 148px);
@@ -387,16 +377,6 @@ figcaption,
   position: relative;
   isolation: isolate;
 }
-.hero::after,
-.page-heading::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -1px;
-  height: var(--rise);
-  background: var(--canvas);
-  clip-path: polygon(0 100%, 100% 0, 100% 100%);
-  pointer-events: none;
-}
 @media (min-width: 721px) {
   .hero-copy,
   .page-heading .wrap {
@@ -518,20 +498,6 @@ figcaption,
 .with-photo .print {
   position: relative;
 }
-.tile .print::after,
-.photo-stack .print::after,
-.who-side .print::after,
-.with-photo .print::after {
-  content: "";
-  position: absolute;
-  inset: -1px -1px auto;
-  aspect-ratio: 800 / 85;
-  background: var(--canvas);
-  clip-path: polygon(0 0, 100% 0, 0 100%);
-}
-.with-photo .print::after {
-  background: var(--panel);
-}
 .tile:last-child .print {
   background: var(--gold);
 }
@@ -560,27 +526,6 @@ figcaption,
 .page-home .band {
   background: var(--teal);
   color: var(--paper);
-}
-.veil
-  > :is(.band, .apply-form-section, .open-rehearsals, .about:not(.partners)) {
-  position: relative;
-  margin-top: calc(var(--rise) * 0.5);
-  padding-top: calc(var(--space) - var(--rise) * 0.3);
-}
-.veil
-  > :is(
-    .band,
-    .apply-form-section,
-    .open-rehearsals,
-    .about:not(.partners)
-  )::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 calc(100% - 1px);
-  height: var(--rise);
-  background: inherit;
-  clip-path: polygon(0 100%, 100% 0, 100% 100%);
-  pointer-events: none;
 }
 .page-home .band .wrap {
   grid-template-columns: 1fr 1.7fr;
@@ -875,7 +820,7 @@ time {
   color: var(--accent);
   margin-bottom: 0.4em;
 }
-.apply-form-section .wrap {
+.apply-form-section .wrap:not(.split) {
   max-width: 52rem;
   margin-inline: auto;
   width: 90%;
@@ -1320,30 +1265,36 @@ details p,
   margin-left: auto;
 }
 
-/* The homepage opens with the logo and a dancer, then one scene per idea. */
-.page-home {
+/* A black menu bar tops every page. */
+body {
   --bar: 4.25rem;
-  --screen: max(100svh, 34rem);
-  position: relative;
 }
-.page-home .tagline,
-.page-home .brand {
-  display: none;
-}
-/* The menu and the opening share the first screen. */
-.page-home .site-header {
-  position: relative;
-  display: block;
-  height: var(--bar);
+.site-header {
+  min-height: var(--bar);
   margin: 0;
-  padding: 0 var(--edge);
+  padding: 0.6rem var(--edge);
   background: var(--ink);
   color: var(--paper);
 }
+.brand {
+  width: 5.4rem;
+}
+
+/* The homepage opens with the logo and a dancer, then one scene per idea. */
+.page-home {
+  --screen: max(100svh, 34rem);
+  position: relative;
+}
+.page-home .brand {
+  display: none;
+}
+.page-home .site-header {
+  display: flex;
+}
 .page-home .site-nav {
   display: flex;
+  flex: 1;
   justify-content: start;
-  height: 100%;
 }
 .page-home .site-nav .button {
   margin-left: auto;
@@ -1420,7 +1371,8 @@ details p,
 .scene .button {
   margin-top: 1.5rem;
 }
-/* White studio walls take on the color behind them; dark stages do too. */
+/* White studio walls take on the color behind them. Dark stage photos are toned
+   in the image files instead, so their blacks stay black. */
 .train {
   background: var(--orange);
   color: var(--ink);
@@ -1434,8 +1386,6 @@ details p,
   color: var(--paper);
 }
 .create > img {
-  mix-blend-mode: screen;
-  filter: grayscale(1) contrast(1.5) brightness(1.5);
   object-position: 44% 100%;
 }
 .share {
@@ -1544,5 +1494,152 @@ details p,
     width: calc(100% - 2 * var(--edge));
     height: 42%;
     object-position: center bottom;
+  }
+}
+
+/* Inner pages stack the same flat colors and photos. Their headlines have the
+   logo's proportions too: narrowed rather than stretched, so they can wrap to
+   any number of lines. */
+.page-heading h1,
+.veil h2,
+.price {
+  width: calc(100% / 0.69);
+  margin-bottom: 0.3em;
+  font-size: clamp(3.4rem, 2rem + 4.6vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  word-spacing: 0;
+  transform: scaleX(0.69);
+  transform-origin: left;
+}
+.page-heading h1 {
+  font-size: clamp(4.6rem, 2.4rem + 8vw, 11rem);
+}
+.on-teal {
+  background: var(--teal);
+  color: var(--paper);
+}
+.on-orange {
+  background: var(--orange);
+  color: var(--ink);
+}
+.on-gold {
+  background: var(--gold);
+  color: var(--ink);
+}
+.on-orange .button {
+  background: var(--ink);
+  color: var(--paper);
+}
+.on-orange .button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.split > :not(h2) {
+  padding-top: 0.6rem;
+}
+.scene.page-heading {
+  display: block;
+  min-height: min(calc(100svh - var(--bar)), 46rem);
+}
+.page-heading p {
+  font-weight: 700;
+}
+.veil > .scene {
+  min-height: min(90svh, 46rem);
+  padding-block: clamp(2.5rem, 8svh, 5.5rem) 4rem;
+}
+.scene .copy {
+  width: 44%;
+}
+.scene .timeline li {
+  grid-template-columns: 7em 1fr;
+  border-color: currentColor;
+}
+.evenings {
+  margin-bottom: 1.2rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+.scene h3 {
+  margin-top: 1.4rem;
+}
+.scene h3 + p {
+  margin-top: 0.4rem;
+}
+.scene .pending {
+  max-width: 100%;
+  font-size: 0.84rem;
+}
+.page-schedule .page-heading > img {
+  object-position: 88% 50%;
+}
+.studio-photo > img {
+  mix-blend-mode: multiply;
+  filter: grayscale(1) brightness(1.35);
+}
+@media (min-width: 721px) {
+  .stage-photo > img,
+  .studio-photo > img {
+    left: auto;
+    width: 70%;
+    mask-image: linear-gradient(to right, transparent, #000 35%);
+  }
+  .page-heading.on-gold > img {
+    width: 62%;
+    object-position: 22% 50%;
+    mask-image: linear-gradient(to right, transparent, #000 14%);
+  }
+  .studio-photo > img {
+    width: 52%;
+    object-position: 50% 20%;
+  }
+  .page-enrollment .page-heading > img {
+    width: 66%;
+    object-position: 50% 100%;
+    mask-image: linear-gradient(to right, transparent, #000 16%);
+  }
+}
+@media (max-width: 1000px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .split > :not(h2) {
+    padding-top: 0;
+  }
+}
+@media (max-width: 720px) {
+  /* The photo follows the text instead of sitting beside it. */
+  .scene.page-heading,
+  .veil > .scene {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  .scene .copy {
+    width: 100%;
+  }
+  .page-heading.scene > img,
+  .veil > .scene > img {
+    position: static;
+    order: 1;
+    width: calc(100% + 2 * var(--edge));
+    max-width: none;
+    height: auto;
+    margin: 1.5rem calc(-1 * var(--edge)) 0;
+  }
+  .stage-photo > img,
+  .studio-photo > img {
+    mask-image: linear-gradient(transparent, #000 18%);
   }
 }

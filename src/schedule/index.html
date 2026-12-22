@@ -4,152 +4,105 @@ section: schedule
 title: "Schedule | RISE"
 ---
 
-<header class="page-heading sky slab">
-  <div class="wrap">
-    <p class="eyebrow">
-      RISE 2027{% if preview %}{% include "preview/dates.html" %}{% endif %}
-    </p>
+<header class="page-heading scene on-teal stage-photo">
+  <img
+    alt="An ensemble in flowing, layered costumes moves across a dark stage"
+    height="1200"
+    src="/assets/toned/ensemble-capes.avif"
+    width="1800"
+  />
+  <div class="copy">
     <h1>Schedule.</h1>
-    <p class="lede">
-      Two weeks of classes and rehearsals, evening events, and a final
-      performance.
-    </p>
+    <p>June 21 – July 3, 2027</p>
   </div>
-  <figure class="photo heading-photo">
-    <div class="print">
-      <img
-        alt="An ensemble in flowing, layered costumes moves across a magenta-lit stage"
-        height="1200"
-        src="/assets/photos/ensemble-capes.avif"
-        width="1800"
-      />
-    </div>
-    <figcaption>Image by Louis Kavouras</figcaption>
-  </figure>
 </header>
 
 <div class="veil">
   {% if preview %} {% include "preview/calendar.html" %} {% else %}
-  <section class="wrap overview">
-    <h2>The two weeks</h2>
+  <section class="wrap split">
+    <h2>Two weeks.</h2>
     <p>
       Dancers arrive the day before classes begin. Teachers change after the
       first week. Choreographers stay for both weeks, through the final
       performance.
     </p>
-    <p class="pending">June 21 – July 3, 2027</p>
   </section>
   {% endif %}
-  <section class="wrap typical" aria-labelledby="day-heading">
-    <div>
-      <h2 id="day-heading">A typical day</h2>
-      <div class="photo-stack">
-        <figure class="photo leaf">
-          <div class="print">
-            <img
-              alt="A dancer crosses her arms in front of her face in a sunlit studio"
-              height="600"
-              loading="lazy"
-              src="/assets/photos/arms-crossed.avif"
-              width="800"
-            />
-          </div>
-          <figcaption>Photo by Regina Mogilevskaya</figcaption>
-        </figure>
-        <figure class="photo sky">
-          <div class="print">
-            <img
-              alt="A dancer tips his head back with his hands at his chest"
-              height="800"
-              loading="lazy"
-              src="/assets/photos/head-back.avif"
-              width="600"
-            />
-          </div>
-          <figcaption>Photo by Regina Mogilevskaya</figcaption>
-        </figure>
-      </div>
+  <section
+    class="scene on-orange studio-photo day-scene"
+    aria-labelledby="day-heading"
+  >
+    <img
+      alt="A dancer rehearses in a bright studio while others move behind him"
+      height="1300"
+      loading="lazy"
+      src="/assets/photos/hand-on-head.avif"
+      width="816"
+    />
+    <div class="copy">
+      <h2 id="day-heading">A typical day.</h2>
+      {% if preview %} {% include "preview/timeline.html" %} {% else %}
+      <ol class="timeline">
+        <li><strong>9–10:30</strong><span>Movement practice 1</span></li>
+        <li><strong>10:45–12:15</strong><span>Movement practice 2</span></li>
+        <li><strong>12:15–1:15</strong><span>Lunch</span></li>
+        <li><strong>1:15–4:15</strong><span>Rehearsal</span></li>
+        <li><strong>Evening</strong><span>Various activities</span></li>
+      </ol>
+      {% endif %}
     </div>
-
-    {% if preview %} {% include "preview/timeline.html" %} {% else %}
-    <ol class="timeline">
-      <li>
-        <strong>AM</strong><span>Technique class with the week’s teacher.</span>
-      </li>
-      <li>
-        <strong>PM</strong
-        ><span>Rehearse new work with the choreographers.</span>
-      </li>
-    </ol>
-    {% endif %}
   </section>
   {% if preview %} {% include "preview/events.html" %} {% else %}
-  <section class="band events-band">
-    <div class="wrap">
-      <h2>Evenings</h2>
-      <ul class="event-cards">
-        <li>
-          <h3>Career Pathways in Dance</h3>
-          <p>A panel on careers in dance, open to WWU students.</p>
-        </li>
-        <li>
-          <h3>Community jam</h3>
-          <p>An open evening of dancing together.</p>
-        </li>
+  <section class="scene on-gold studio-photo">
+    <img
+      alt="Three dancers hold one another in a close embrace"
+      height="1300"
+      loading="lazy"
+      src="/assets/photos/trio-embrace.avif"
+      width="974"
+    />
+    <div class="copy">
+      <h2>Evenings.</h2>
+      <ul class="evenings">
+        <li>Opening ritual</li>
+        <li>Restorative yoga</li>
+        <li>Career Pathways Panel</li>
+        <li>Community Jam</li>
+        <li>Dinner on the quad</li>
+        <li>Open community showing</li>
       </ul>
+      <p>The Career Pathways Panel is open to WWU students.</p>
       <p class="pending">Event dates coming soon</p>
     </div>
   </section>
   {% endif %}
-  <section class="wrap finale" aria-labelledby="finale-heading">
-    <div class="finale-card">
-      <figure class="photo finale-photo">
-        <div class="print">
-          <img
-            alt="A dancer in a high side extension on a magenta-lit stage"
-            height="1200"
-            loading="lazy"
-            src="/assets/photos/solo-extension.avif"
-            width="1800"
-          />
-        </div>
-        <figcaption>Image by Louis Kavouras</figcaption>
-      </figure>
-
+  <section class="scene on-teal stage-photo" aria-labelledby="finale-heading">
+    <img
+      alt="A dancer in a high side extension on a dark stage"
+      height="1200"
+      loading="lazy"
+      src="/assets/toned/solo-extension.avif"
+      width="1800"
+    />
+    <div class="copy">
       {% if preview %} {% include "preview/performance.html" %} {% else %}
-      <h2 id="finale-heading">Final performance</h2>
-      <p>The new work premieres on the last day of the intensive.</p>
-      {% endif %}
-    </div>
-    {% if preview %} {% include "preview/tickets.html" %} {% else %}
-    <div class="tickets">
+      <h2 id="finale-heading">Final performance.</h2>
+      <p>Two new works premiere on the last day of the intensive.</p>
+      {% endif %} {% if preview %} {% include "preview/tickets.html" %} {% else
+      %}
       <h3>Tickets</h3>
       <p>WWU students, staff, and faculty attend for free.</p>
       <p class="pending">Date, time, venue, and ticket details coming soon</p>
+      {% endif %}
     </div>
-    {% endif %}
   </section>
-  <section class="apply slab open-rehearsals">
-    <div class="wrap with-photo">
-      <div>
-        <h2>Open rehearsals</h2>
-        <p>WWU students are welcome to watch selected afternoon rehearsals.</p>
-        {% if preview %} {% include "preview/rehearsals.html" %} {% else %}
-        <p class="pending">Times coming soon</p>
-        {% endif %}
-      </div>
-      <figure class="photo coral">
-        <div class="print">
-          <img
-            alt="A dancer rehearses in a bright studio while others watch behind him"
-            height="1300"
-            loading="lazy"
-            src="/assets/photos/hand-on-head.avif"
-            width="816"
-          />
-        </div>
-        <figcaption>Photo by Regina Mogilevskaya</figcaption>
-      </figure>
+  <section class="wrap split">
+    <h2>Open rehearsals.</h2>
+    <div>
+      <p>WWU students are welcome to watch selected afternoon rehearsals.</p>
+      {% if preview %} {% include "preview/rehearsals.html" %} {% else %}
+      <p class="pending">Times coming soon</p>
+      {% endif %}
     </div>
   </section>
 </div>
