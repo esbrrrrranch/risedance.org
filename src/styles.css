@@ -1330,14 +1330,12 @@ details p,
 .page-home .brand {
   display: none;
 }
-/* The menu closes the first screen instead of sitting above the logo. */
+/* The menu and the opening share the first screen. */
 .page-home .site-header {
-  position: absolute;
-  inset: calc(var(--screen) - var(--bar)) 0 auto;
-  z-index: 2;
+  position: relative;
   display: block;
-  height: calc(var(--bar) + 1px);
-  margin: -1px 0 0;
+  height: var(--bar);
+  margin: 0;
   padding: 0 var(--edge);
   background: var(--ink);
   color: var(--paper);
@@ -1373,7 +1371,6 @@ details p,
   grid-template-rows: 1fr auto;
   column-gap: 1.5vw;
   height: calc(var(--screen) - var(--bar));
-  margin-bottom: var(--bar);
   padding-inline: var(--edge);
   overflow: hidden;
   background: var(--gold);
