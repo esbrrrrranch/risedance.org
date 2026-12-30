@@ -618,6 +618,12 @@ details,
 .social li:nth-last-child(2) {
   margin-left: auto;
 }
+.social .photography {
+  flex: 1;
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
 .social li + li {
   margin-top: 0;
 }
