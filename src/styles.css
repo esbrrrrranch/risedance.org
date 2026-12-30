@@ -1521,6 +1521,10 @@ body {
   background: var(--gold);
   color: var(--ink);
 }
+.on-ink {
+  background: var(--ink);
+  color: var(--paper);
+}
 .on-orange .button {
   background: var(--ink);
   color: var(--paper);
@@ -1557,6 +1561,19 @@ body {
 }
 .people h3 {
   margin-top: 1rem;
+}
+.people p,
+.people details {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.people details {
+  padding: 0;
+  border: 0;
+}
+.people summary {
+  padding: 0.3rem 0;
 }
 .scene.page-heading {
   display: block;
@@ -1638,6 +1655,10 @@ body {
     width: 57%;
     object-position: 100% 50%;
     mask-image: linear-gradient(to right, transparent, #000 10%);
+  }
+  .page-enrollment .on-teal > img {
+    /* Keeps the front dancer whole when the photo narrows. */
+    object-position: 78% 50%;
   }
   .full-photo::after {
     content: "";

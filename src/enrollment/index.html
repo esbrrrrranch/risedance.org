@@ -1,5 +1,5 @@
 ---
-description: "Enroll in RISE: tuition, work-study scholarships for WWU students, housing and meals, and how to apply."
+description: "Enroll in RISE: tuition, work-study scholarships for WWU students, optional housing and meals, and how to apply."
 section: enrollment
 title: "Enrollment | RISE"
 ---
@@ -14,15 +14,25 @@ title: "Enrollment | RISE"
   />
   <div class="copy">
     <h1>Enrollment.</h1>
-    <p>June 21 – July 3, 2027</p>
+    <p>June 20 – July 4, 2027</p>
   </div>
 </header>
 
 <div class="veil">
-  <section class="on-teal">
-    <div class="wrap split">
-      <h2>Up to 40 dancers.</h2>
-      <p>Professional and professionally oriented dancers, ages 18 and over.</p>
+  <section class="scene on-teal stage-photo">
+    <img
+      alt="Dancers in wide, low stances fill a dark stage"
+      height="1200"
+      loading="lazy"
+      src="/assets/toned/ensemble-crouch.avif"
+      width="1800"
+    />
+    <div class="copy">
+      <h2>An intimate <br />setting.</h2>
+      <p>
+        Never more than 40 dancers, all professional or professionally oriented,
+        ages 18 and over.
+      </p>
     </div>
   </section>
 
@@ -44,7 +54,11 @@ title: "Enrollment | RISE"
         <p>Three work-study positions are available for WWU students.</p>
       </div>
       <div class="housing">
-        <h3>Housing and meals</h3>
+        <h3>Optional housing and meals</h3>
+        <p>
+          Stay and eat on campus at affordable rates, or arrange your own
+          housing.
+        </p>
         <p>
           WWU suites have four individual bedrooms, a shared living room, and a
           kitchen. Choose all three meals or one meal a day.
@@ -54,17 +68,26 @@ title: "Enrollment | RISE"
     </div>
     {% endif %}
   </section>
+  {% if preview %}
   <section class="apply-form-section" id="apply">
-    <div class="wrap{% if not preview %} split{% endif %}">
-      {% if preview %} {% include "preview/application.html" %} {% else %}
+    <div class="wrap">{% include "preview/application.html" %}</div>
+  </section>
+  {% else %}
+  <section class="scene on-ink stage-photo" id="apply">
+    <img
+      alt="A dancer in a rust-red jumpsuit balances upside down in a pool of light, reflected in the stage floor"
+      height="1800"
+      loading="lazy"
+      src="/assets/photos/headstand.avif"
+      width="1790"
+    />
+    <div class="copy">
       <h2>How to apply.</h2>
-      <div>
-        <p>Check back here for the application form and deadline.</p>
-        <p class="pending">Applications for 2027 are not yet open</p>
-      </div>
-      {% endif %}
+      <p>Check back here for the application form and deadline.</p>
+      <p class="pending">Applications for 2027 are not yet open</p>
     </div>
   </section>
+  {% endif %}
 
   <section class="wrap split">
     <h2>Questions.</h2>
@@ -79,7 +102,7 @@ title: "Enrollment | RISE"
       </details>
       <details>
         <summary>How many dancers can attend?</summary>
-        <p>RISE accepts up to 40 dancers.</p>
+        <p>RISE stays small, with no more than 40 dancers.</p>
       </details>
       {% endif %}
     </div>
