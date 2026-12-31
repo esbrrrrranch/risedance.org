@@ -1,5 +1,14 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/fonts/plus-jakarta-sans-800.woff2") format("woff2");
+}
 :root {
-  /* The logo is drawn from Arial Bold, so the whole site uses its family. */
+  /* Headlines share the logo's typeface, Plus Jakarta Sans ExtraBold. */
+  --heading-font: "Plus Jakarta Sans", Arial, Arimo, "Liberation Sans",
+    Helvetica, sans-serif;
   --display-font: Arial, Arimo, "Liberation Sans", Helvetica, sans-serif;
   --gold: #eab64b;
   --ink: #111111;
@@ -1300,19 +1309,17 @@ body {
   padding-block: 0.6em;
   white-space: nowrap;
 }
-/* Headlines share the logo's proportions: Arial Bold at 145% height. Each has
-   two lines, so the margin can make room for the stretch. */
+/* Headlines use the logo's typeface at its natural proportions. */
 .opening h1,
 .scene h2 {
   max-width: none;
-  margin-bottom: calc(2em * 0.45 + 0.4em);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  margin-bottom: 0.4em;
+  font-family: var(--heading-font);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
   text-wrap: nowrap;
   word-spacing: 0;
-  transform: scaleY(1.45);
-  transform-origin: top left;
 }
 .opening {
   --logo: min(50vw, 80svh, 760px);
@@ -1339,7 +1346,7 @@ body {
   padding-block: 3.5svh 4svh;
 }
 .opening h1 {
-  font-size: calc(var(--logo) / 11.3);
+  font-size: calc(var(--logo) / 14.5);
 }
 .billing p {
   font-size: 1.15rem;
@@ -1360,7 +1367,7 @@ body {
   object-fit: cover;
 }
 .scene h2 {
-  font-size: clamp(2.75rem, 1.5rem + 4.4vw, 6rem);
+  font-size: clamp(2.5rem, 1.2rem + 4.4vw, 5.5rem);
 }
 .scene p {
   max-width: 24ch;
@@ -1375,6 +1382,16 @@ body {
 .train {
   background: var(--orange);
   color: var(--ink);
+}
+/* The intro spreads across the full width of the page. */
+.scene .intro {
+  max-width: none;
+  font-family: var(--heading-font);
+  font-size: clamp(1.4rem, 0.8rem + 2vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 .train > img {
   mix-blend-mode: multiply;
@@ -1454,9 +1471,9 @@ body {
   }
   .opening h1 {
     max-width: 6.4em;
-    font-size: min(8.4vw, 6svh);
+    font-size: min(7.6vw, 5.4svh);
     text-wrap: wrap;
-    margin-bottom: calc(4em * 0.45 + 0.35em);
+    margin-bottom: 0.35em;
   }
 }
 @media (max-width: 480px) {
@@ -1465,7 +1482,7 @@ body {
     margin-right: -21vw;
   }
   .opening h1 {
-    font-size: min(7.7vw, 6svh);
+    font-size: min(7vw, 5.4svh);
   }
   .billing p {
     font-size: 0.95rem;
@@ -1495,6 +1512,51 @@ body {
     object-position: center bottom;
   }
 }
+/* The orange band opens with a readable paragraph across the top. The photo
+   runs full width beneath it. */
+.train {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: clamp(1.5rem, 5svh, 3rem);
+  min-height: 0;
+  padding-bottom: 0;
+}
+.train > img {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  grid-row: 2;
+  width: calc(100% + 2 * var(--edge));
+  max-width: none;
+  height: clamp(20rem, 62svh, 44rem);
+  margin-inline: calc(-1 * var(--edge));
+  object-fit: cover;
+  object-position: 50% 40%;
+  mask-image: none;
+}
+/* The yellow band closes the page: text first, then a wide landscape. */
+.share {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: clamp(1.5rem, 4svh, 3rem);
+  min-height: 0;
+  padding-bottom: 0;
+}
+.share h2 {
+  text-wrap: wrap;
+}
+.share > img {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  grid-row: 2;
+  align-self: end;
+  width: calc(100% + 2 * var(--edge));
+  max-width: none;
+  height: auto;
+  margin-inline: calc(-1 * var(--edge));
+  object-fit: cover;
+}
 
 /* Inner pages stack the same flat colors and photos. Their headlines have the
    logo's proportions too: narrowed rather than stretched, so they can wrap to
@@ -1502,18 +1564,16 @@ body {
 .page-heading h1,
 .veil h2,
 .price {
-  width: calc(100% / 0.69);
   margin-bottom: 0.3em;
-  font-size: clamp(3.4rem, 2rem + 4.6vw, 7rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-family: var(--heading-font);
+  font-size: clamp(2.4rem, 1.4rem + 3.2vw, 5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
   word-spacing: 0;
-  transform: scaleX(0.69);
-  transform-origin: left;
 }
 .page-heading h1 {
-  font-size: clamp(4.6rem, 2.4rem + 8vw, 11rem);
+  font-size: clamp(3.2rem, 1.6rem + 6vw, 8rem);
 }
 .on-teal {
   background: var(--teal);
@@ -1655,7 +1715,7 @@ body {
   }
   .page-enrollment .page-heading h1 {
     /* Fits the headline into the space beside the photo. */
-    font-size: calc((43vw - var(--edge)) / 3.6);
+    font-size: calc((43vw - var(--edge)) / 5.2);
   }
   .page-enrollment .page-heading > img {
     width: 57%;
