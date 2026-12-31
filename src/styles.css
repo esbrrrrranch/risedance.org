@@ -1383,25 +1383,49 @@ body {
   background: var(--orange);
   color: var(--ink);
 }
-/* The intro spreads across the full width of the page. */
-.scene .intro {
+/* The pitch runs the full width of the page, with the details and the button
+   on one line beneath it. */
+.scene .pitch {
   max-width: none;
   font-family: var(--heading-font);
-  font-size: clamp(1.4rem, 0.8rem + 2vw, 2.6rem);
+  /* Sized to fill two lines on a desktop screen. */
+  font-size: clamp(1.75rem, 3.7vw, 56px);
   font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   text-wrap: balance;
+}
+.pitch-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+  margin-top: clamp(1.25rem, 3svh, 2rem);
+}
+.pitch-details p {
+  flex: 1 1 18rem;
+  max-width: 48ch;
+}
+.scene .pitch-details .button {
+  margin-top: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.2rem;
+}
+.scene .pitch-details .button:hover {
+  background: var(--paper);
+  color: var(--ink);
 }
 .train > img {
   mix-blend-mode: multiply;
   filter: grayscale(1) brightness(1.3);
 }
-.create {
+.expect {
   background: var(--teal);
   color: var(--paper);
 }
-.create > img {
+.expect > img {
   object-position: 44% 100%;
 }
 .share {
@@ -1424,21 +1448,11 @@ body {
   color: var(--ink);
 }
 @media (min-width: 721px) {
-  /* Photos sit to the right and fade into the color beside the text. */
-  .train > img,
-  .create > img {
+  /* The photo sits to the right and fades into the color beside the text. */
+  .expect > img {
     left: auto;
-    mask-image: linear-gradient(to right, transparent, #000 22%);
-  }
-  .train > img {
-    width: 64%;
-    object-position: 50% 64%;
-  }
-  .create > img {
-    width: 80%;
-  }
-  .create p {
-    max-width: 16ch;
+    width: 62%;
+    mask-image: linear-gradient(to right, transparent, #000 30%);
   }
 }
 /* In tall windows the dancer stands to the right, beneath the logo, and the
@@ -1492,17 +1506,21 @@ body {
   .scene {
     min-height: 88svh;
   }
-  .train {
-    min-height: max(88svh, 151vw);
+  .expect {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding-bottom: 0;
   }
-  .train > img {
-    inset: auto 0 0;
+  .expect > .copy {
+    margin-bottom: 1.5rem;
+  }
+  .expect > img {
+    position: static;
+    width: calc(100% + 2 * var(--edge));
+    max-width: none;
     height: auto;
-    mask-image: linear-gradient(transparent, #000 18%);
-  }
-  .create > img {
-    inset: auto 0 0;
-    height: 66%;
+    margin-inline: calc(-1 * var(--edge));
     mask-image: linear-gradient(transparent, #000 18%);
   }
   .share > img {
@@ -1512,7 +1530,7 @@ body {
     object-position: center bottom;
   }
 }
-/* The orange band opens with a readable paragraph across the top. The photo
+/* The orange band opens with the pitch across the top. The photo
    runs full width beneath it. */
 .train {
   display: grid;
@@ -1528,11 +1546,10 @@ body {
   grid-row: 2;
   width: calc(100% + 2 * var(--edge));
   max-width: none;
-  height: clamp(20rem, 62svh, 44rem);
+  height: clamp(20rem, 72svh, 44rem);
   margin-inline: calc(-1 * var(--edge));
   object-fit: cover;
-  object-position: 50% 40%;
-  mask-image: none;
+  object-position: 50% 30%;
 }
 /* The yellow band closes the page: text first, then a wide landscape. */
 .share {
@@ -1606,6 +1623,20 @@ body {
 }
 .split > :not(h2) {
   padding-top: 0.6rem;
+}
+.split .timeline li {
+  grid-template-columns: 7.5em 1fr;
+}
+.split p + .timeline {
+  margin-top: 1.5rem;
+}
+.points {
+  margin-top: 0.8rem;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+.points li + li {
+  margin-top: 0.35em;
 }
 .people {
   display: grid;

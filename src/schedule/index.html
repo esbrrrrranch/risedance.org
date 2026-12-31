@@ -1,5 +1,5 @@
 ---
-description: "The two weeks of RISE: daily classes and rehearsals, evening events, open rehearsals, and the final performance."
+description: "The two weeks of RISE: daily classes and rehearsals, evening events, and the final performance."
 photography: "Louis Kavouras, Regina Mogilevskaya, Hayley Meier"
 section: schedule
 title: "Schedule | RISE"
@@ -13,7 +13,7 @@ title: "Schedule | RISE"
     width="1800"
   />
   <div class="copy">
-    <h1>Schedule.</h1>
+    <h1>Schedule</h1>
     <p>June 20 – July 4, 2027</p>
   </div>
 </header>
@@ -21,12 +21,19 @@ title: "Schedule | RISE"
 <div class="veil">
   {% if preview %} {% include "preview/calendar.html" %} {% else %}
   <section class="wrap split">
-    <h2>Two weeks.</h2>
-    <p>
-      Check in on June 20 and check out on July 4. Teachers change after the
-      first week. Choreographers stay for both weeks, through the final
-      performance.
-    </p>
+    <h2>Two weeks</h2>
+    <ul class="timeline">
+      <li><strong>June 20</strong><span>Check in</span></li>
+      <li>
+        <strong>Week one</strong
+        ><span>Two teachers and two choreographers</span>
+      </li>
+      <li>
+        <strong>Week two</strong
+        ><span>Two new teachers, with the same choreographers</span>
+      </li>
+      <li><strong>July 4</strong><span>Check out</span></li>
+    </ul>
   </section>
   {% endif %}
   <section
@@ -41,14 +48,13 @@ title: "Schedule | RISE"
       width="816"
     />
     <div class="copy">
-      <h2 id="day-heading">A typical day.</h2>
+      <h2 id="day-heading">A typical day</h2>
       {% if preview %} {% include "preview/timeline.html" %} {% else %}
       <ol class="timeline">
         <li><strong>9–10:30</strong><span>Movement practice 1</span></li>
         <li><strong>10:45–12:15</strong><span>Movement practice 2</span></li>
         <li><strong>12:15–1:15</strong><span>Lunch</span></li>
         <li><strong>1:15–4:15</strong><span>Rehearsal</span></li>
-        <li><strong>Evening</strong><span>Various activities</span></li>
       </ol>
       {% endif %}
     </div>
@@ -63,7 +69,7 @@ title: "Schedule | RISE"
       width="974"
     />
     <div class="copy">
-      <h2>Evenings.</h2>
+      <h2>Evenings</h2>
       <ul class="evenings">
         <li>Opening ritual</li>
         <li>Restorative yoga</li>
@@ -72,8 +78,6 @@ title: "Schedule | RISE"
         <li>Dinner on the quad</li>
         <li>Open community showing</li>
       </ul>
-      <p>The Career Pathways Panel is open to WWU students.</p>
-      <p class="pending">Event dates coming soon</p>
     </div>
   </section>
   {% endif %}
@@ -87,23 +91,10 @@ title: "Schedule | RISE"
     />
     <div class="copy">
       {% if preview %} {% include "preview/performance.html" %} {% else %}
-      <h2 id="finale-heading">Final performance.</h2>
-      <p>Two new works premiere at the close of the intensive.</p>
-      {% endif %} {% if preview %} {% include "preview/tickets.html" %} {% else
+      <h2 id="finale-heading">Final performance</h2>
+      <p>Both new works, danced live and open to the public</p>
+      {% endif %} {% if preview %} {% include "preview/tickets.html" %} {% endif
       %}
-      <h3>Tickets</h3>
-      <p>WWU students, staff, and faculty attend for free.</p>
-      <p class="pending">Date, time, venue, and ticket details coming soon</p>
-      {% endif %}
-    </div>
-  </section>
-  <section class="wrap split">
-    <h2>Open rehearsals.</h2>
-    <div>
-      <p>WWU students are welcome to watch selected afternoon rehearsals.</p>
-      {% if preview %} {% include "preview/rehearsals.html" %} {% else %}
-      <p class="pending">Times coming soon</p>
-      {% endif %}
     </div>
   </section>
 </div>

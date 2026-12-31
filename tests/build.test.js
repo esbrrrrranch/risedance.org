@@ -73,7 +73,7 @@ test("build preserves routes, renders shared content, and cleans stale output", 
     assert.doesNotMatch(html, /data-demo|demo\.js|class="apply-form"|href="#"/);
     assert.match(html, /class="button enroll" href="\/enrollment\/#apply"/);
     assert.match(html, /class="theme-toggle"/);
-    assert.match(html, /<h1>[\s\S]*?\.<\/h1>/);
+    assert.match(html, /<h1>[\s\S]*?[^.\s]<\/h1>/);
     assert.equal((html.match(/<header class="site-header">/g) || []).length, 1);
     assert.equal((html.match(/<footer class="site-footer">/g) || []).length, 1);
   }
