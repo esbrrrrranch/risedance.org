@@ -1,6 +1,5 @@
 ---
 description: "The two weeks of RISE: daily classes and rehearsals, evening events, and the final performance."
-photography: "Louis Kavouras, Regina Mogilevskaya, Hayley Meier"
 section: schedule
 title: "Schedule | RISE"
 ---
@@ -12,6 +11,7 @@ title: "Schedule | RISE"
     src="/assets/toned/ensemble-capes.avif"
     width="1800"
   />
+  <p class="credit">Photo: Louis Kavouras</p>
   <div class="copy">
     <h1>Schedule</h1>
     <p>June 20 – July 4, 2027</p>
@@ -25,13 +25,14 @@ title: "Schedule | RISE"
     <ul class="timeline">
       <li><strong>June 20</strong><span>Check in</span></li>
       <li>
-        <strong>Week one</strong
-        ><span>Two teachers and two choreographers</span>
+        <strong>June 21–25</strong
+        ><span>Two teachers, plus our choreographers</span>
       </li>
       <li>
-        <strong>Week two</strong
+        <strong>June 28 –&nbsp;July&nbsp;2</strong
         ><span>Two new teachers, with the same choreographers</span>
       </li>
+      <li><strong>July 3</strong><span>Final performance</span></li>
       <li><strong>July 4</strong><span>Check out</span></li>
     </ul>
   </section>
@@ -47,40 +48,31 @@ title: "Schedule | RISE"
       src="/assets/photos/hand-on-head.avif"
       width="816"
     />
+    <p class="credit">Photo: Regina Mogilevskaya</p>
     <div class="copy">
-      <h2 id="day-heading">A typical day</h2>
+      <h2 id="day-heading">Daily <br />schedule</h2>
       {% if preview %} {% include "preview/timeline.html" %} {% else %}
       <ol class="timeline">
         <li><strong>9–10:30</strong><span>Movement practice 1</span></li>
         <li><strong>10:45–12:15</strong><span>Movement practice 2</span></li>
         <li><strong>12:15–1:15</strong><span>Lunch</span></li>
         <li><strong>1:15–4:15</strong><span>Rehearsal</span></li>
+        <li>
+          <strong>Evenings</strong>
+          <ul class="evenings">
+            <li>Opening ritual</li>
+            <li>Restorative yoga</li>
+            <li>Career Pathways Panel</li>
+            <li>Community Jam</li>
+            <li>Dinner on the quad</li>
+            <li>Open community showing</li>
+          </ul>
+        </li>
       </ol>
       {% endif %}
     </div>
   </section>
-  {% if preview %} {% include "preview/events.html" %} {% else %}
-  <section class="scene on-gold studio-photo">
-    <img
-      alt="Three dancers hold one another in a close embrace"
-      height="1300"
-      loading="lazy"
-      src="/assets/photos/trio-embrace.avif"
-      width="974"
-    />
-    <div class="copy">
-      <h2>Evenings</h2>
-      <ul class="evenings">
-        <li>Opening ritual</li>
-        <li>Restorative yoga</li>
-        <li>Career Pathways Panel</li>
-        <li>Community Jam</li>
-        <li>Dinner on the quad</li>
-        <li>Open community showing</li>
-      </ul>
-    </div>
-  </section>
-  {% endif %}
+  {% if preview %} {% include "preview/events.html" %} {% endif %}
   <section class="scene on-teal stage-photo" aria-labelledby="finale-heading">
     <img
       alt="A dancer in a high side extension on a dark stage"
@@ -89,10 +81,14 @@ title: "Schedule | RISE"
       src="/assets/toned/solo-extension.avif"
       width="1800"
     />
+    <p class="credit">Photo: Louis Kavouras</p>
     <div class="copy">
       {% if preview %} {% include "preview/performance.html" %} {% else %}
       <h2 id="finale-heading">Final performance</h2>
-      <p>Both new works, danced live and open to the public</p>
+      <p>
+        Two new works by our choreographers, danced live in a ticketed public
+        performance.
+      </p>
       {% endif %} {% if preview %} {% include "preview/tickets.html" %} {% endif
       %}
     </div>

@@ -1,6 +1,5 @@
 ---
 description: "Enroll in RISE: tuition, work-study scholarships for WWU students, optional housing and meals, and how to apply."
-photography: "Louis Kavouras (An intimate setting)"
 section: enrollment
 title: "Enrollment | RISE"
 ---
@@ -20,49 +19,51 @@ title: "Enrollment | RISE"
 </header>
 
 <div class="veil">
-  <section class="scene on-teal stage-photo">
-    <img
-      alt="Dancers in wide, low stances fill a dark stage"
-      height="1200"
-      loading="lazy"
-      src="/assets/toned/ensemble-crouch.avif"
-      width="1800"
-    />
-    <div class="copy">
-      <h2>An intimate <br />setting</h2>
-      <p>
-        Never more than 40 dancers, ages 18 and over, working professionally or
-        on the way there
-      </p>
-    </div>
-  </section>
-
   {% if preview %} {% include "preview/steps.html" %} {% endif %}
-  <section class="wrap offer">
-    <div class="price-block">
-      <h2>Tuition</h2>
-      <p class="price">$1,500</p>
+  <section class="on-gold">
+    <div class="wrap offer">
+      <div class="price-block">
+        <h2>Tuition</h2>
+        <p class="price">$1,500</p>
 
-      {% if preview %} {% include "preview/inclusions.html" %} {% else %}
-      <p>For the full two weeks</p>
+        {% if preview %} {% include "preview/inclusions.html" %} {% else %}
+        <p>For the full two weeks.</p>
+        <p>Open to dancers ages 18 and over.</p>
+        {% endif %}
+      </div>
+      {% if preview %} {% include "preview/tuition.html" %} {% else %}
+      <div class="side">
+        <div class="housing">
+          <h3>Optional housing and meals</h3>
+          <p>Stay and eat on campus, or arrange your own housing.</p>
+          <ul class="timeline costs">
+            <li>
+              <span>
+                <strong>On-campus room</strong>
+                A place in a four-person suite, with a shared living room and
+                kitchen
+              </span>
+              <strong>$750</strong>
+            </li>
+            <li>
+              <span>
+                <strong>Full meal package</strong>
+                Every meal from dinner on June 20 to breakfast on July&nbsp;4
+              </span>
+              <strong>$655</strong>
+            </li>
+            <li>
+              <span>
+                <strong>One meal a day</strong>
+                Dinner from June 20 to July 3, at $17.50 per day
+              </span>
+              <strong>$245</strong>
+            </li>
+          </ul>
+        </div>
+      </div>
       {% endif %}
     </div>
-    {% if preview %} {% include "preview/tuition.html" %} {% else %}
-    <div class="side">
-      <div class="housing">
-        <h3>Optional housing and meals</h3>
-        <p>
-          Stay and eat on campus at affordable rates, or arrange your own
-          housing
-        </p>
-        <ul class="points">
-          <li>Suites with four individual bedrooms</li>
-          <li>A shared living room and kitchen in each suite</li>
-          <li>Three meals or one meal a day</li>
-        </ul>
-      </div>
-    </div>
-    {% endif %}
   </section>
   {% if preview %}
   <section class="apply-form-section" id="apply">
@@ -79,36 +80,38 @@ title: "Enrollment | RISE"
     />
     <div class="copy">
       <h2>How to apply</h2>
-      <p>Applications for 2027 aren’t open yet, so check back here</p>
+      <p>Applications open January&nbsp;15.</p>
     </div>
   </section>
   {% endif %}
 
-  <section class="wrap split" id="wwu">
-    <h2>For Western students</h2>
-    <div>
-      <p>
-        RISE is presented in partnership with Western Washington University,
-        and WWU students share in it
-      </p>
-      <ul class="timeline">
-        <li>
-          <strong>Scholarships</strong
-          ><span>Three work-study positions</span>
-        </li>
-        <li>
-          <strong>Rehearsals</strong
-          ><span>Watch selected afternoon rehearsals</span>
-        </li>
-        <li>
-          <strong>Career panel</strong
-          ><span>Join the Career Pathways Panel</span>
-        </li>
-        <li>
-          <strong>Performance</strong
-          ><span>Free admission, for staff and faculty too</span>
-        </li>
-      </ul>
+  <section class="on-teal" id="wwu">
+    <div class="wrap split">
+      <h2>For Western Washington University students and staff</h2>
+      <div>
+        <p>
+          RISE is presented in partnership with the university, and its students
+          and staff share in the program.
+        </p>
+        <ul class="timeline">
+          <li>
+            <strong>Scholarships</strong
+            ><span>Three work-study positions for students</span>
+          </li>
+          <li>
+            <strong>Rehearsals</strong
+            ><span>Watch selected afternoon rehearsals</span>
+          </li>
+          <li>
+            <strong>Career panel</strong
+            ><span>Join the Career Pathways Panel</span>
+          </li>
+          <li>
+            <strong>Performance</strong
+            ><span>Free admission for students, staff, and faculty</span>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
   {% if preview %}

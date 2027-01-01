@@ -16,17 +16,22 @@
       Schedule
     </a>
     <a
-      aria-current="{% if page.url == '/enrollment/' %}page{% else %}false{% endif %}"
-      href="/enrollment/"
-    >
-      Enrollment
-    </a>
-    <a
       aria-current="{% if page.url == '/artists/' %}page{% else %}false{% endif %}"
       href="/artists/"
     >
       Artists
     </a>
-    <a class="button enroll" href="/enrollment/#apply">Enroll</a>
+    <a
+      aria-current="{% if page.url == '/about/' %}page{% else %}false{% endif %}"
+      href="/about/"
+    >
+      About
+    </a>
+    <a
+      aria-current="{% if page.url == '/enrollment/' %}page{% else %}false{% endif %}"
+      class="button enroll"
+      href="/enrollment/"
+      >Enroll</a
+    >
   </nav>
 </header>

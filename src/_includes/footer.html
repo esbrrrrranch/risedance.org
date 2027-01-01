@@ -9,20 +9,18 @@
     <p>
       RISE is a program of <a href="https://inlet-arts.org">Inlet Arts</a>, in
       partnership with
-      <a href="https://www.wwu.edu">Western Washington University</a>
+      <a href="https://www.wwu.edu">Western Washington University</a>.
     </p>
     <ul>
       <li><a href="/schedule/">Schedule</a></li>
       <li><a href="/enrollment/">Enrollment</a></li>
       <li><a href="/artists/">Artists</a></li>
+      <li><a href="/about/">About</a></li>
     </ul>
 
     {% if preview %} {% include "preview/newsletter.html" %} {% endif %}
     <ul class="social">
-      {% if photography %}
-      <li class="photography">Photography: {{ photography }}</li>
-      {% endif %} {% if preview %} {% include "preview/social.html" %} {% endif
-      %}
+      {% if preview %} {% include "preview/social.html" %} {% endif %}
       <li>
         <button class="theme-toggle" hidden type="button">
           <svg

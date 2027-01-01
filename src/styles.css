@@ -5,10 +5,17 @@
   font-display: swap;
   src: url("/assets/fonts/plus-jakarta-sans-800.woff2") format("woff2");
 }
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/plus-jakarta-sans-600.woff2") format("woff2");
+}
 :root {
   /* Headlines share the logo's typeface, Plus Jakarta Sans ExtraBold. */
-  --heading-font: "Plus Jakarta Sans", Arial, Arimo, "Liberation Sans",
-    Helvetica, sans-serif;
+  --heading-font:
+    "Plus Jakarta Sans", Arial, Arimo, "Liberation Sans", Helvetica, sans-serif;
   --display-font: Arial, Arimo, "Liberation Sans", Helvetica, sans-serif;
   --gold: #eab64b;
   --ink: #111111;
@@ -626,12 +633,6 @@ details,
 }
 .social li:nth-last-child(2) {
   margin-left: auto;
-}
-.social .photography {
-  flex: 1;
-  margin: 0;
-  font-size: 0.8rem;
-  opacity: 0.75;
 }
 .social li + li {
   margin-top: 0;
@@ -1323,6 +1324,7 @@ body {
 }
 .opening {
   --logo: min(50vw, 80svh, 760px);
+  position: relative;
   display: grid;
   grid-template-columns: var(--logo) 1fr;
   grid-template-rows: 1fr auto;
@@ -1341,6 +1343,8 @@ body {
   place-self: end start;
   width: auto;
   height: calc((var(--screen) - var(--bar)) * 0.96);
+  /* Keeps his arms inside tall, narrow windows. */
+  max-height: 80vw;
 }
 .billing {
   padding-block: 3.5svh 4svh;
@@ -1405,7 +1409,8 @@ body {
 }
 .pitch-details p {
   flex: 1 1 18rem;
-  max-width: 48ch;
+  max-width: 54ch;
+  text-wrap: balance;
 }
 .scene .pitch-details .button {
   margin-top: 0;
@@ -1432,13 +1437,6 @@ body {
   background: var(--gold);
   color: var(--ink);
 }
-.share > img {
-  inset: auto var(--edge) 4% auto;
-  width: 50%;
-  height: 70%;
-  object-fit: contain;
-  object-position: right bottom;
-}
 .share .button {
   background: var(--ink);
   color: var(--paper);
@@ -1455,11 +1453,11 @@ body {
     mask-image: linear-gradient(to right, transparent, #000 30%);
   }
 }
-/* In tall windows the dancer stands to the right, beneath the logo, and the
-   headline runs beside him in four short lines. */
-@media (max-width: 720px), (max-aspect-ratio: 1 / 1) {
+/* On phones the dancer stands to the right, beneath the logo, and the headline
+   runs beside him in four short lines. */
+@media (max-width: 720px) {
   .page-home .site-nav {
-    gap: clamp(0.9rem, 4vw, 2.4rem);
+    gap: clamp(0.6rem, 2.6vw, 2.4rem);
   }
   .opening {
     --logo: min(100vw - 2 * var(--edge), 68svh);
@@ -1491,6 +1489,16 @@ body {
   }
 }
 @media (max-width: 480px) {
+  /* Fits the links and the button on one line. */
+  .page-home .site-nav {
+    font-size: min(0.82rem, 3.4vw);
+  }
+  .page-home .site-nav .button {
+    padding-inline: 0.9em;
+  }
+  .page-home .site-nav .button::after {
+    content: none;
+  }
   .dancer {
     max-height: 128vw;
     margin-right: -21vw;
@@ -1523,23 +1531,19 @@ body {
     margin-inline: calc(-1 * var(--edge));
     mask-image: linear-gradient(transparent, #000 18%);
   }
-  .share > img {
-    inset: auto var(--edge) 4%;
-    width: calc(100% - 2 * var(--edge));
-    height: 42%;
-    object-position: center bottom;
-  }
 }
 /* The orange band opens with the pitch across the top. The photo
    runs full width beneath it. */
-.train {
+.train,
+.share {
   display: grid;
   grid-template-rows: auto 1fr;
   gap: clamp(1.5rem, 5svh, 3rem);
   min-height: 0;
   padding-bottom: 0;
 }
-.train > img {
+.train > img,
+.share > img {
   position: relative;
   inset: auto;
   z-index: auto;
@@ -1551,28 +1555,12 @@ body {
   object-fit: cover;
   object-position: 50% 30%;
 }
-/* The yellow band closes the page: text first, then a wide landscape. */
-.share {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  gap: clamp(1.5rem, 4svh, 3rem);
-  min-height: 0;
-  padding-bottom: 0;
+/* The yellow band closes the page the same way, text above a wide landscape. */
+.share > img {
+  object-position: 34% 12%;
 }
 .share h2 {
-  text-wrap: wrap;
-}
-.share > img {
-  position: relative;
-  inset: auto;
-  z-index: auto;
-  grid-row: 2;
-  align-self: end;
-  width: calc(100% + 2 * var(--edge));
-  max-width: none;
-  height: auto;
-  margin-inline: calc(-1 * var(--edge));
-  object-fit: cover;
+  text-wrap: balance;
 }
 
 /* Inner pages stack the same flat colors and photos. Their headlines have the
@@ -1608,6 +1596,16 @@ body {
   background: var(--ink);
   color: var(--paper);
 }
+.on-paper {
+  background: var(--paper);
+  color: var(--ink);
+}
+.on-gold .price {
+  color: var(--teal);
+}
+:is(.on-paper, .on-teal) .timeline li {
+  border-color: currentColor;
+}
 .on-orange .button {
   background: var(--ink);
   color: var(--paper);
@@ -1625,18 +1623,23 @@ body {
   padding-top: 0.6rem;
 }
 .split .timeline li {
-  grid-template-columns: 7.5em 1fr;
+  grid-template-columns: 8.5em 1fr;
 }
 .split p + .timeline {
   margin-top: 1.5rem;
 }
-.points {
-  margin-top: 0.8rem;
-  padding-left: 1.1em;
-  list-style: disc;
+/* Costs line up on the right, with a short note under each name. */
+.costs {
+  margin-top: 1rem;
 }
-.points li + li {
-  margin-top: 0.35em;
+.costs li {
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  border-color: currentColor;
+  padding-block: 0.8rem;
+}
+.costs li > strong {
+  font-size: 1.3em;
 }
 .people {
   display: grid;
@@ -1690,12 +1693,81 @@ body {
   grid-template-columns: 7em 1fr;
   border-color: currentColor;
 }
-.evenings {
-  margin-bottom: 1.2rem;
-  font-size: 1.4rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+.scene .timeline .evenings li {
+  display: block;
+  padding-block: 0;
+  border: 0;
+}
+/* Each credit sits at the foot of its photo. */
+.scene > .credit,
+.opening > .credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  max-width: none;
+  margin: 0;
+  padding: 0.35em 0.8em;
+  background: rgb(17 17 17 / 70%);
+  color: var(--paper);
+  font-size: 0.68rem;
+  font-weight: 400;
   line-height: 1.4;
+}
+.people .links a {
+  display: block;
+  width: fit-content;
+}
+.people .links a + a {
+  margin-top: 0.3em;
+}
+.people .pair {
+  font-weight: 700;
+}
+.people .credit {
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+.to-come {
+  display: grid;
+  place-items: center;
+}
+.people .print.to-come {
+  background: var(--teal);
+  color: var(--paper);
+}
+.to-come span {
+  font-size: 0.9rem;
+}
+.scene.page-heading.compact {
+  min-height: 0;
+  padding-block: clamp(2rem, 6svh, 3.5rem);
+}
+/* A quiet title, lighter than the photo banners. */
+.page-heading.compact h1 {
+  margin-bottom: 0;
+  font-size: clamp(1.9rem, 1.3rem + 1.8vw, 3rem);
+  font-weight: 600;
+}
+.mission {
+  text-align: center;
+}
+.mission h2 {
+  margin-bottom: 0.5em;
+}
+.statement {
+  max-width: 34em;
+  margin-inline: auto;
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.6rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.mark {
+  width: clamp(8rem, 16vw, 13rem);
+}
+.scene .source {
+  font-size: 0.84rem;
 }
 .scene h3 {
   margin-top: 1.4rem;

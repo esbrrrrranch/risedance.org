@@ -71,15 +71,18 @@ test("build preserves routes, renders shared content, and cleans stale output", 
     const html = rendered.toString();
     assert.doesNotMatch(html, /\{%|\{\{/);
     assert.doesNotMatch(html, /data-demo|demo\.js|class="apply-form"|href="#"/);
-    assert.match(html, /class="button enroll" href="\/enrollment\/#apply"/);
+    assert.match(html, /class="button enroll"\s+href="\/enrollment\/"/);
     assert.match(html, /class="theme-toggle"/);
     assert.match(html, /<h1>[\s\S]*?[^.\s]<\/h1>/);
     assert.equal((html.match(/<header class="site-header">/g) || []).length, 1);
     assert.equal((html.match(/<footer class="site-footer">/g) || []).length, 1);
   }
-  for (const route of ["schedule", "enrollment", "artists"]) {
+  for (const route of ["schedule", "enrollment", "artists", "about"]) {
     const html = await readFile(path.join(output, route, "index.html"), "utf8");
-    assert.match(html, new RegExp(`aria-current="page"\\s+href="/${route}/"`));
+    assert.match(
+      html,
+      new RegExp(`aria-current="page"[^>]*\\shref="/${route}/"`),
+    );
   }
   const missing = await readFile(path.join(output, "404.html"), "utf8");
   assert.doesNotMatch(missing, /aria-current="page"/);
@@ -96,7 +99,7 @@ test("build preserves routes, renders shared content, and cleans stale output", 
     name.endsWith(".html"),
   )) {
     const html = await readFile(path.join(output, file), "utf8");
-    assert.match(html, /href="\/risedance\.org\/enrollment\/#apply"/);
+    assert.match(html, /href="\/risedance\.org\/enrollment\/"/);
     assert.doesNotMatch(html, /(?:href|src)="\/(?!risedance\.org\/)/);
   }
   await build();
